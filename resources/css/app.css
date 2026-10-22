@@ -1,0 +1,122 @@
+/* ==========================================================
+   SecureMind theme
+   Bootstrap 5 + Bootstrap Icons are bundled locally by Vite,
+   so the portal still works offline (e.g. during the defense).
+   ========================================================== */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.min.css';
+
+:root {
+    --sm-navy: #0b2a6b;
+    --sm-blue: #1e5bd8;
+    --sm-light: #eef3fc;
+    --bs-primary: #1e5bd8;
+    --bs-primary-rgb: 30, 91, 216;
+    --bs-link-color: #1e5bd8;
+    --bs-link-color-rgb: 30, 91, 216;
+    --bs-link-hover-color: #0b2a6b;
+    --bs-link-hover-color-rgb: 11, 42, 107;
+    --bs-body-bg: #f4f6fb;
+}
+
+/* ---------- Buttons / bars in the SecureMind blue ---------- */
+.btn-primary {
+    --bs-btn-bg: var(--sm-blue);
+    --bs-btn-border-color: var(--sm-blue);
+    --bs-btn-hover-bg: var(--sm-navy);
+    --bs-btn-hover-border-color: var(--sm-navy);
+    --bs-btn-active-bg: var(--sm-navy);
+    --bs-btn-active-border-color: var(--sm-navy);
+    --bs-btn-disabled-bg: var(--sm-blue);
+    --bs-btn-disabled-border-color: var(--sm-blue);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--sm-blue);
+    --bs-btn-border-color: var(--sm-blue);
+    --bs-btn-hover-bg: var(--sm-blue);
+    --bs-btn-hover-border-color: var(--sm-blue);
+    --bs-btn-active-bg: var(--sm-navy);
+    --bs-btn-active-border-color: var(--sm-navy);
+}
+.progress { --bs-progress-bar-bg: var(--sm-blue); }
+.nav-pills { --bs-nav-pills-link-active-bg: var(--sm-blue); }
+.page-link { --bs-pagination-color: var(--sm-blue); --bs-pagination-active-bg: var(--sm-blue); --bs-pagination-active-border-color: var(--sm-blue); }
+.form-check-input:checked { background-color: var(--sm-blue); border-color: var(--sm-blue); }
+.bg-navy { background-color: var(--sm-navy) !important; }
+.text-navy { color: var(--sm-navy) !important; }
+
+/* ---------- App shell: top navbar + sidebar ---------- */
+.app-navbar { background: var(--sm-navy); }
+.app-navbar .navbar-brand { font-weight: 700; letter-spacing: .3px; }
+
+/* On phones the sidebar is a Bootstrap offcanvas (slide-out); on desktop it is a fixed column. */
+@media (min-width: 992px) {
+    .app-sidebar { width: 250px; flex-shrink: 0; background: #fff; border-right: 1px solid #e3e8f2; min-height: calc(100vh - 56px); }
+    .app-sidebar .offcanvas-lg { position: sticky; top: 56px; }
+}
+.app-sidebar .nav-link { color: #334155; border-radius: .5rem; padding: .55rem .8rem; display: flex; align-items: center; gap: .6rem; }
+.app-sidebar .nav-link:hover { background: var(--sm-light); color: var(--sm-navy); }
+.app-sidebar .nav-link.active { background: var(--sm-blue); color: #fff; }
+.app-sidebar .sidebar-heading { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #94a3b8; padding: 1rem .8rem .35rem; }
+
+.app-main { min-width: 0; }
+
+/* ---------- Cards & small helpers ---------- */
+.card { border: 1px solid #e3e8f2; border-radius: .8rem; }
+.card-header { background: #fff; border-bottom: 1px solid #e3e8f2; font-weight: 600; }
+.stat-card .stat-icon { width: 46px; height: 46px; border-radius: .7rem; display: grid; place-items: center; font-size: 1.35rem; background: var(--sm-light); color: var(--sm-blue); }
+.stat-card .stat-value { font-size: 1.6rem; font-weight: 700; color: var(--sm-navy); line-height: 1.1; }
+.topic-icon { width: 52px; height: 52px; border-radius: .8rem; display: grid; place-items: center; font-size: 1.6rem; background: var(--sm-light); color: var(--sm-blue); flex-shrink: 0; }
+.page-title { color: var(--sm-navy); font-weight: 700; }
+.table > :not(caption) > * > * { vertical-align: middle; }
+.empty-state { text-align: center; padding: 2.5rem 1rem; color: #64748b; }
+.empty-state i { font-size: 2.4rem; display: block; margin-bottom: .5rem; color: #94a3b8; }
+
+/* ---------- Lesson content (HTML written by trainers) ---------- */
+.lesson-content { font-size: 1.05rem; line-height: 1.7; }
+.lesson-content h3, .lesson-content h4 { color: var(--sm-navy); margin-top: 1.4rem; }
+.lesson-content ul, .lesson-content ol { padding-left: 1.3rem; }
+.lesson-content .tip { background: #ecfdf5; border-left: 4px solid #198754; padding: .75rem 1rem; border-radius: .4rem; }
+.lesson-content .warning { background: #fff8e6; border-left: 4px solid #f0ad00; padding: .75rem 1rem; border-radius: .4rem; }
+
+/* ---------- Training simulations ---------- */
+.sim-badge { background: #f0ad00; color: #1f2937; font-weight: 700; letter-spacing: .06em; }
+.sim-frame { border: 2px dashed #f0ad00; border-radius: .9rem; background: #fff; overflow: hidden; }
+
+/* Mock e-mail client */
+.mail-toolbar { background: #f1f5f9; border-bottom: 1px solid #e2e8f0; padding: .5rem 1rem; font-size: .9rem; color: #475569; }
+.mail-body { padding: 1.25rem 1.5rem; }
+.mail-meta { border-bottom: 1px solid #e2e8f0; padding-bottom: .75rem; margin-bottom: 1rem; font-size: .95rem; }
+.mail-meta .mail-subject { font-size: 1.15rem; font-weight: 700; color: #0f172a; display: block; margin-top: .35rem; }
+/* "Links" in simulations are only styled text - they can never be clicked. */
+.sim-link, .sim-frame a { color: #1e5bd8; text-decoration: underline; cursor: not-allowed; pointer-events: none; }
+.sim-attachment { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid #cbd5e1; border-radius: .4rem; padding: .3rem .6rem; background: #f8fafc; font-size: .9rem; }
+
+/* Mock chat / SMS window */
+.chat-window { background: #e9eef6; padding: 1.25rem; }
+.chat-window .chat-header { font-weight: 600; margin-bottom: .75rem; color: #334155; }
+.chat-bubble { background: #fff; border-radius: 1rem 1rem 1rem .25rem; padding: .65rem .9rem; max-width: 85%; margin-bottom: .6rem; box-shadow: 0 1px 1px rgba(0,0,0,.06); }
+.chat-bubble.me { background: #d9e7ff; margin-left: auto; border-radius: 1rem 1rem .25rem 1rem; }
+.chat-bubble small { color: #64748b; display: block; font-size: .75rem; }
+
+/* Situation card */
+.situation-card { padding: 1.5rem; background: linear-gradient(135deg, #f8fafc, #eef3fc); }
+.fake-popup { border: 1px solid #94a3b8; border-radius: .5rem; background: #fff; max-width: 420px; margin: 1rem auto; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+.fake-popup .popup-title { background: #b91c1c; color: #fff; padding: .4rem .75rem; border-radius: .5rem .5rem 0 0; font-weight: 600; font-size: .9rem; }
+.fake-popup .popup-body { padding: 1rem; }
+.fake-button { display: inline-block; background: #16a34a; color: #fff; padding: .35rem .9rem; border-radius: .3rem; font-weight: 600; cursor: not-allowed; }
+
+/* Scenario answer options */
+.option-card { cursor: pointer; transition: border-color .15s, background .15s; }
+.option-card:hover { border-color: var(--sm-blue); background: var(--sm-light); }
+.btn-check:checked + .option-card { border-color: var(--sm-blue); background: var(--sm-light); box-shadow: 0 0 0 .15rem rgba(30,91,216,.25); }
+
+/* ---------- Landing page ---------- */
+.hero { background: linear-gradient(135deg, var(--sm-navy) 0%, var(--sm-blue) 100%); color: #fff; }
+.hero .lead { color: #dbe6ff; }
+.flow-step { background: #fff; border: 1px solid #e3e8f2; border-radius: .8rem; padding: 1rem; height: 100%; text-align: center; }
+.flow-step i { font-size: 1.6rem; color: var(--sm-blue); }
+
+/* ---------- Auth pages ---------- */
+.auth-wrapper { min-height: 100vh; background: linear-gradient(135deg, var(--sm-navy) 0%, var(--sm-blue) 100%); }
+.auth-card { max-width: 440px; width: 100%; }
