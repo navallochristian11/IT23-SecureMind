@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" width="820" height="520" role="img" aria-label="Mock email: Your mailbox is 98% full, with the link destination shown in the status bar" font-family="&apos;Segoe UI&apos;, Roboto, Arial, Helvetica, sans-serif">
+<title>Mock email: Your mailbox is 98% full, with the link destination shown in the status bar</title>
+<rect width="820" height="520" fill="#e2e8f0"/>
+<rect x="10" y="10" width="800" height="500" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+<path d="M18 10 H802 a8 8 0 0 1 8 8 V42 H10 V18 a8 8 0 0 1 8 -8 Z" fill="#f1f5f9"/>
+<line x1="10" y1="42" x2="810" y2="42" stroke="#cbd5e1" stroke-width="1" />
+<text x="24" y="31" font-size="13" fill="#334155" font-weight="600" text-anchor="start" >Inbox - you@university.edu.ph - Mail</text>
+<line x1="720" y1="27" x2="732" y2="27" stroke="#475569" stroke-width="1.3" />
+<rect x="752" y="21" width="11" height="11" rx="0" fill="none" stroke="#475569" stroke-width="1.3" />
+<line x1="784" y1="21" x2="795" y2="32" stroke="#475569" stroke-width="1.3" />
+<line x1="795" y1="21" x2="784" y2="32" stroke="#475569" stroke-width="1.3" />
+<rect x="11" y="43" width="798" height="34" rx="0" fill="#f8fafc" />
+<line x1="11" y1="77" x2="809" y2="77" stroke="#e2e8f0" stroke-width="1" />
+<text x="26" y="65" font-size="13" fill="#475569" font-weight="normal" text-anchor="start" >↩ Reply</text>
+<text x="118" y="65" font-size="13" fill="#475569" font-weight="normal" text-anchor="start" >↪ Forward</text>
+<text x="210" y="65" font-size="13" fill="#475569" font-weight="normal" text-anchor="start" >⚑ Report</text>
+<text x="302" y="65" font-size="13" fill="#475569" font-weight="normal" text-anchor="start" >🗑 Delete</text>
+<circle cx="52" cy="112" r="20" fill="#64748b"/>
+<text x="52" y="119.2" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle" >MA</text>
+<text x="84" y="106" font-size="14"><tspan fill="#0f172a" font-weight="700">Mail Administrator </tspan><tspan fill="#64748b" font-weight="normal">&lt;admin@univ-mailcenter.com&gt;</tspan></text>
+<text x="84" y="126" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start" >To: you@university.edu.ph</text>
+<text x="790" y="106" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="end" >Today, 6:52 AM</text>
+<text x="30" y="168" font-size="19" fill="#0f172a" font-weight="700" text-anchor="start" >Your mailbox is 98% full - upgrade now to keep receiving emails</text>
+<line x1="30" y1="182" x2="790" y2="182" stroke="#e2e8f0" stroke-width="1" />
+<text x="30" y="210" font-size="14.5" fill="#1f2937" font-weight="normal" text-anchor="start" >Dear Email User,</text>
+<text x="30" y="236" font-size="14.5" fill="#1f2937" font-weight="normal" text-anchor="start" >Your mailbox has reached its storage limit. Incoming messages from teachers and offices will be</text>
+<text x="30" y="257" font-size="14.5" fill="#1f2937" font-weight="normal" text-anchor="start" >REJECTED within 24 hours unless you upgrade your storage now.</text>
+<text x="30" y="292" font-size="12.5" fill="#475569" font-weight="600" text-anchor="start" >Mailbox storage</text>
+<rect x="30" y="300" width="420" height="14" rx="7" fill="#e2e8f0" />
+<rect x="30" y="300" width="412" height="14" rx="7" fill="#dc2626" />
+<text x="460" y="312" font-size="12.5" fill="#b91c1c" font-weight="700" text-anchor="start" >49.1 GB of 50 GB used (98%)</text>
+<rect x="30" y="336" width="230" height="42" rx="6" fill="#1e5bd8" />
+<text x="145" y="362.04" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" >UPGRADE STORAGE NOW</text>
+<path transform="translate(205 354)" d="M6 0 C7.6 0 8.5 1 8.5 2.5 L8.5 9 L10 9 C11.4 9 12 9.8 12 10.6 L13.6 10.6 C15 10.6 15.6 11.5 15.6 12.3 L17 12.3 C18.4 12.3 19 13.2 19 14.4 L19 21 C19 25 16.5 28 12.5 28 L9.5 28 C6.8 28 5 26.6 3.6 24.4 L0.5 19 C-0.3 17.7 0.3 16.4 1.6 16.1 C2.6 15.9 3.4 16.4 4 17.2 L4 2.5 C4 1 4.6 0 6 0 Z" fill="#fff" stroke="#000" stroke-width="1.3"/>
+<text x="30" y="408" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="start" >Thank you, Mail Administrator · IT Services</text>
+<rect x="11" y="482" width="419.6" height="24" rx="0" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" />
+<text x="21" y="498.5" font-size="12.5" fill="#0f172a" font-weight="normal" text-anchor="start" font-family="Consolas, &apos;Courier New&apos;, monospace" >http://univ-mailcenter.com/owa/upgrade/login.php?u=you</text>
+
+<g opacity="0.92"><rect x="582" y="496" width="232" height="18" rx="9" fill="#f0ad00"/><text x="698" y="509" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="middle" letter-spacing="0.4">SECUREMIND TRAINING SIMULATION</text></g>
+</svg>

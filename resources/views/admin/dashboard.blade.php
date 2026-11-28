@@ -21,8 +21,10 @@
             ['bi-check2-all', $summary['completion_rate'].'%', 'Lesson completion rate', route('admin.reports.index')],
             ['bi-percent', $summary['average_score'].'%', 'Average quiz score', route('admin.reports.index')],
             ['bi-shield-exclamation', $summary['unsafe_rate'].'%', 'Unsafe scenario choices', route('admin.reports.index')],
+            ['bi-inboxes', $summary['phishing_detection_rate'].'%', 'Phishing emails detected', route('admin.reports.index')],
+            ['bi-mortarboard', $summary['exam_pass_rate'].'%', 'Final exam pass rate', route('manage.exam.index')],
         ] as [$icon, $value, $label, $url])
-            <div class="col-6 col-md-4 col-xl-2">
+            <div class="col-6 col-md-3 col-xxl-3">
                 <a href="{{ $url }}" class="card stat-card h-100 text-decoration-none">
                     <div class="card-body">
                         <div class="stat-icon mb-2"><i class="bi {{ $icon }}"></i></div>
@@ -32,6 +34,64 @@
                 </a>
             </div>
         @endforeach
+    </div>
+
+    {{-- Security alerts (login protection + RBAC monitoring) --}}
+    <div class="row g-4 mb-4">
+        <div class="col-xl-7">
+            <div class="card h-100 {{ $security['lockouts'] ? 'border-danger' : '' }}">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-shield-exclamation text-danger me-1"></i> Security alerts</span>
+                    <a href="{{ route('admin.logs.index', ['category' => 'security']) }}" class="small">Open security log</a>
+                </div>
+                <div class="card-body pb-0">
+                    <div class="row g-2 text-center mb-3">
+                        @foreach ([
+                            [$security['failed'], 'Failed sign-ins (24h)', 'warning'],
+                            [$security['lockouts'], 'Account lockouts (24h)', 'danger'],
+                            [$security['denied'], 'Blocked page access (24h)', 'warning'],
+                            [$counts['inactive'], 'Deactivated accounts', 'secondary'],
+                        ] as [$value, $label, $color])
+                            <div class="col-6 col-md-3">
+                                <div class="border rounded p-2 h-100">
+                                    <div class="fs-4 fw-bold {{ $value ? 'text-'.$color : 'text-muted' }}">{{ $value }}</div>
+                                    <div class="small text-muted">{{ $label }}</div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+                <ul class="list-group list-group-flush">
+                    @forelse ($security['recent'] as $log)
+                        <li class="list-group-item small d-flex gap-2">
+                            <span class="badge {{ $log->severityBadge() }} align-self-start">{{ $log->event }}</span>
+                            <span class="flex-grow-1">{{ $log->description }}<div class="text-muted">{{ $log->user?->name ?? 'Unknown user' }} · {{ $log->ip_address ?? '-' }}</div></span>
+                            <span class="text-muted text-nowrap">{{ $log->created_at->diffForHumans() }}</span>
+                        </li>
+                    @empty
+                        <li class="list-group-item small text-muted">No security warnings.</li>
+                    @endforelse
+                </ul>
+            </div>
+        </div>
+        <div class="col-xl-5">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-person-exclamation text-warning me-1"></i> Learners at risk</span>
+                    <a href="{{ route('admin.reports.index') }}" class="small">Full report</a>
+                </div>
+                <ul class="list-group list-group-flush">
+                    @forelse ($atRisk as $row)
+                        <li class="list-group-item">
+                            <div class="fw-semibold small">{{ $row['name'] }} <span class="text-muted fw-normal">· {{ $row['department'] }}</span></div>
+                            <div class="small text-danger">{{ $row['reasons'] }}</div>
+                        </li>
+                    @empty
+                        <li class="list-group-item small text-muted">No learners at risk right now.</li>
+                    @endforelse
+                </ul>
+            </div>
+        </div>
     </div>
 
     <div class="row g-4">

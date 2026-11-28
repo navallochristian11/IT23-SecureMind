@@ -4,37 +4,47 @@ namespace App\Http\Controllers\Learner;
 
 use App\Http\Controllers\Controller;
 use App\Models\Topic;
-use Barryvdh\DomPDF\Facade\Pdf;
+use App\Services\CertificateService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Str;
+use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
 
 class CertificateController extends Controller
 {
-    /** PDF certificate - only after all lessons are done AND the topic quiz is passed. */
-    public function show(Request $request, Topic $topic): Response
+    public function __construct(private CertificateService $certificates) {}
+
+    /** "My Certificates": earned certificates (with verification codes) and the ones still locked. */
+    public function index(Request $request): View
     {
         $user = $request->user();
+        $topics = Topic::has('quiz')->with('quiz')->orderBy('id')->get();
 
-        if (! $user->hasCompletedTopic($topic)) {
+        // Issue any certificate that was earned but not issued yet (e.g. data from before certificates were stored).
+        foreach ($topics as $topic) {
+            $this->certificates->issueTopicIfEarned($user, $topic);
+        }
+
+        $certificates = $user->certificates()->with('topic')->get()
+            ->sortBy(fn ($c) => [$c->isProgram() ? 0 : 1, $c->topic_id])->values();
+
+        return view('learn.certificates', [
+            'certificates' => $certificates,
+            'lockedTopics' => $topics->reject(fn ($t) => $certificates->contains('topic_id', $t->id))
+                ->map(fn ($t) => ['topic' => $t, 'progress' => $user->topicProgress($t), 'passed' => $user->hasPassedQuiz($t)]),
+            'hasProgram' => $certificates->contains(fn ($c) => $c->isProgram()),
+        ]);
+    }
+
+    /** PDF certificate for a topic - only after all lessons are done AND the topic quiz is passed. */
+    public function show(Request $request, Topic $topic): Response
+    {
+        $certificate = $this->certificates->issueTopicIfEarned($request->user(), $topic);
+
+        if (! $certificate) {
             return redirect()->route('learn.topics.show', $topic)
                 ->with('error', 'Complete all lessons and pass the quiz to unlock this certificate.');
         }
 
-        // Completion date = when the learner finished the last requirement.
-        $lastLesson = $user->lessonCompletions()->whereIn('lesson_id', $topic->regularLessons()->pluck('id'))->max('completed_at');
-        $firstPass = $user->quizAttempts()->where('quiz_id', $topic->quiz->id)->where('passed', true)->min('created_at');
-        $completedOn = Carbon::parse(max($lastLesson, $firstPass));
-
-        $pdf = Pdf::loadView('certificates.certificate', [
-            'user' => $user,
-            'topic' => $topic,
-            'completedOn' => $completedOn,
-            'bestScore' => $user->quizAttempts()->where('quiz_id', $topic->quiz->id)->max('score'),
-            'certificateNo' => sprintf('SM-%02d-%05d-%s', $topic->id, $user->id, $completedOn->format('Ymd')),
-        ])->setPaper('a4', 'landscape');
-
-        return $pdf->stream('SecureMind-Certificate-'.Str::slug($topic->name).'.pdf');
+        return $this->certificates->stream($certificate);
     }
 }

@@ -20,8 +20,11 @@
 
         <div class="mb-3">
             <label for="password" class="form-label">Password</label>
-            <input id="password" type="password" name="password" class="form-control @error('password') is-invalid @enderror" required autocomplete="current-password">
-            @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            <div class="input-group">
+                <input id="password" type="password" name="password" class="form-control @error('password') is-invalid @enderror" required autocomplete="current-password">
+                <button class="btn btn-outline-secondary" type="button" data-toggle-password="#password" aria-label="Show password"><i class="bi bi-eye"></i></button>
+                @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            </div>
         </div>
 
         <div class="d-flex justify-content-between align-items-center mb-4">
@@ -37,7 +40,13 @@
         <button class="btn btn-primary w-100 py-2"><i class="bi bi-box-arrow-in-right me-1"></i> Log in</button>
     </form>
 
-    <p class="text-center small text-muted mt-4 mb-0">
-        No account yet? <a href="{{ route('register') }}">Register as a learner</a>
+    <div class="small text-muted border rounded p-2 mt-3 bg-light">
+        <i class="bi bi-shield-lock text-primary"></i> Check the address bar before typing your password: this page should be on the official SecureMind address.
+        After 5 failed attempts, sign-in is locked for a short time.
+    </div>
+
+    <p class="text-center small text-muted mt-3 mb-0">
+        No account yet? <a href="{{ route('register') }}">Register as a learner</a> ·
+        <a href="{{ route('certificates.verify.form') }}">Verify a certificate</a>
     </p>
 @endsection

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 500" width="820" height="500" role="img" aria-label="Mock security alert email from university.edu.ph about a new sign-in from Lagos, Nigeria at 3:41 AM" font-family="&apos;Segoe UI&apos;, Roboto, Arial, Helvetica, sans-serif">
+<title>Mock security alert email from university.edu.ph about a new sign-in from Lagos, Nigeria at 3:41 AM</title>
+<rect width="820" height="500" fill="#e2e8f0"/>
+<rect x="10" y="10" width="800" height="480" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+<path d="M18 10 H802 a8 8 0 0 1 8 8 V42 H10 V18 a8 8 0 0 1 8 -8 Z" fill="#f1f5f9"/>
+<line x1="10" y1="42" x2="810" y2="42" stroke="#cbd5e1" stroke-width="1" />
+<text x="24" y="31" font-size="13" fill="#334155" font-weight="600" text-anchor="start" >Security alert: new sign-in to your account - Mail</text>
+<line x1="720" y1="27" x2="732" y2="27" stroke="#475569" stroke-width="1.3" />
+<rect x="752" y="21" width="11" height="11" rx="0" fill="none" stroke="#475569" stroke-width="1.3" />
+<line x1="784" y1="21" x2="795" y2="32" stroke="#475569" stroke-width="1.3" />
+<line x1="795" y1="21" x2="784" y2="32" stroke="#475569" stroke-width="1.3" />
+<circle cx="52" cy="82" r="20" fill="#0b2a6b"/>
+<text x="52" y="89.2" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle" >U</text>
+<text x="84" y="76" font-size="14"><tspan fill="#0f172a" font-weight="700">University Account Security </tspan><tspan fill="#64748b" font-weight="normal">&lt;no-reply@university.edu.ph&gt;</tspan></text>
+<text x="84" y="96" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start" >To: you@university.edu.ph</text>
+<text x="790" y="76" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="end" >Today, 3:42 AM</text>
+<text x="30" y="138" font-size="19" fill="#0f172a" font-weight="700" text-anchor="start" >New sign-in to your University account</text>
+<line x1="30" y1="152" x2="790" y2="152" stroke="#e2e8f0" stroke-width="1" />
+<rect x="30" y="170" width="500" height="150" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+<text x="50" y="200" font-size="13.5" fill="#64748b" font-weight="600" text-anchor="start" >Device</text>
+<text x="180" y="200" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start" >Chrome on Windows</text>
+<text x="50" y="232" font-size="13.5" fill="#64748b" font-weight="600" text-anchor="start" >Location</text>
+<text x="180" y="232" font-size="14" fill="#0f172a" font-weight="700" text-anchor="start" >Lagos, Nigeria (approximate)</text>
+<text x="50" y="264" font-size="13.5" fill="#64748b" font-weight="600" text-anchor="start" >IP address</text>
+<text x="180" y="264" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start" >102.89.xx.xx</text>
+<text x="50" y="296" font-size="13.5" fill="#64748b" font-weight="600" text-anchor="start" >Time</text>
+<text x="180" y="296" font-size="14" fill="#0f172a" font-weight="normal" text-anchor="start" >Today, 3:41 AM (Philippine time)</text>
+<text x="30" y="352" font-size="14" fill="#1f2937" font-weight="normal" text-anchor="start" >If this was you, you can ignore this message. If you do not recognize this sign-in, someone may know</text>
+<text x="30" y="373" font-size="14" fill="#1f2937" font-weight="normal" text-anchor="start" >your password. Go to the University portal yourself to change it. We will never ask for your</text>
+<text x="30" y="394" font-size="14" fill="#1f2937" font-weight="normal" text-anchor="start" >password or codes by email.</text>
+<text x="30" y="429" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start" >University IT Services · This is an automated message from university.edu.ph</text>
+
+<g opacity="0.92"><rect x="582" y="476" width="232" height="18" rx="9" fill="#f0ad00"/><text x="698" y="489" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="middle" letter-spacing="0.4">SECUREMIND TRAINING SIMULATION</text></g>
+</svg>

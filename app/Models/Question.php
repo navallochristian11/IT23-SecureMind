@@ -2,13 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasTrainingImage;
+use App\Models\Concerns\LogsContentChanges;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Question extends Model
 {
-    protected $fillable = ['quiz_id', 'question_text', 'explanation'];
+    use HasTrainingImage, LogsContentChanges;
+
+    protected $fillable = ['quiz_id', 'question_text', 'explanation', 'image_path', 'image_alt'];
 
     public function quiz(): BelongsTo
     {

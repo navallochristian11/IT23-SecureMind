@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\Department;
 use App\Models\User;
+use App\Support\UserSessions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -38,7 +40,9 @@ class UserController extends Controller
         $data = $request->validate($this->rules());
         $data['is_active'] = $request->boolean('is_active');
 
-        User::create($data); // password is hashed automatically (see User::casts)
+        $user = User::create($data); // password is hashed automatically (see User::casts)
+
+        ActivityLog::record('admin', 'user.created', "Created {$user->roleLabel()} account {$user->email}", properties: ['target_user_id' => $user->id]);
 
         return redirect()->route('admin.users.index')->with('success', 'User created.');
     }
@@ -63,7 +67,26 @@ class UserController extends Controller
             unset($data['password']); // keep the current password
         }
 
-        $user->update($data);
+        $user->fill($data);
+        $changes = $this->describeChanges($user);
+        $passwordChanged = $user->isDirty('password');
+        $deactivated = $user->isDirty('is_active') && ! $user->is_active;
+        $user->save();
+
+        // A new password or a deactivation signs the user out everywhere.
+        if ($passwordChanged || $deactivated) {
+            UserSessions::endOtherSessions($user);
+        }
+
+        if ($changes) {
+            ActivityLog::record(
+                'admin',
+                $deactivated ? 'user.deactivated' : 'user.updated',
+                "Updated {$user->email}: ".implode('; ', $changes),
+                severity: ($deactivated || $user->wasChanged('role')) ? 'warning' : 'info',
+                properties: ['target_user_id' => $user->id],
+            );
+        }
 
         return redirect()->route('admin.users.index')->with('success', 'User updated.');
     }
@@ -74,9 +97,37 @@ class UserController extends Controller
             return back()->with('error', 'You cannot delete your own account.');
         }
 
+        ActivityLog::record('admin', 'user.deleted', "Deleted {$user->roleLabel()} account {$user->email}", severity: 'warning', properties: ['target_user_id' => $user->id]);
+
         $user->delete();
 
         return back()->with('success', 'User deleted.');
+    }
+
+    /** Readable list of what an admin changed (never includes the password itself). */
+    private function describeChanges(User $user): array
+    {
+        $changes = [];
+        if ($user->isDirty('role')) {
+            $changes[] = 'role '.User::ROLES[$user->getOriginal('role')].' → '.$user->roleLabel();
+        }
+        if ($user->isDirty('is_active')) {
+            $changes[] = $user->is_active ? 'account reactivated' : 'account deactivated';
+        }
+        if ($user->isDirty('department_id')) {
+            $changes[] = 'department changed';
+        }
+        if ($user->isDirty('email')) {
+            $changes[] = 'email '.$user->getOriginal('email').' → '.$user->email;
+        }
+        if ($user->isDirty('name')) {
+            $changes[] = 'name changed';
+        }
+        if ($user->isDirty('password')) {
+            $changes[] = 'password reset by administrator';
+        }
+
+        return $changes;
     }
 
     private function rules(?User $user = null): array

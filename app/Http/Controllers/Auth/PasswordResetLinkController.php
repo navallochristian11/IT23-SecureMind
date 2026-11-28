@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
@@ -22,6 +24,10 @@ class PasswordResetLinkController extends Controller
     /**
      * Handle an incoming password reset link request.
      *
+     * Password protection: the answer is ALWAYS the same generic message, so attackers cannot use
+     * this form to find out which email addresses have an account (account enumeration).
+     * The route is also rate limited (see routes/auth.php) and Laravel throttles repeat links.
+     *
      * @throws ValidationException
      */
     public function store(Request $request): RedirectResponse
@@ -30,16 +36,17 @@ class PasswordResetLinkController extends Controller
             'email' => ['required', 'email'],
         ]);
 
-        // We will send the password reset link to this user. Once we have attempted
-        // to send the link, we will examine the response then see the message we
-        // need to show to the user. Finally, we'll send out a proper response.
-        $status = Password::sendResetLink(
-            $request->only('email')
+        $status = Password::sendResetLink($request->only('email'));
+
+        $user = User::where('email', $request->input('email'))->first();
+        ActivityLog::record(
+            'security',
+            'password.reset_requested',
+            'Password reset link requested for '.$request->input('email').($status === Password::RESET_LINK_SENT ? '' : ' (no link sent)'),
+            $user,
+            $user ? 'info' : 'warning',
         );
 
-        return $status == Password::RESET_LINK_SENT
-                    ? back()->with('status', __($status))
-                    : back()->withInput($request->only('email'))
-                        ->withErrors(['email' => __($status)]);
+        return back()->with('status', 'If an account exists for that email, a password reset link has been sent. Check your inbox (and the spam folder).');
     }
 }

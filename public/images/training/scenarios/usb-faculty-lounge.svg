@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-label="A USB drive with a tag reading Confidential Faculty Salary Adjustments 2026 left on a faculty lounge table" font-family="&apos;Segoe UI&apos;, Roboto, Arial, Helvetica, sans-serif">
+<title>A USB drive with a tag reading Confidential Faculty Salary Adjustments 2026 left on a faculty lounge table</title>
+<rect width="760" height="480" fill="#e7e5e4"/>
+<rect x="0" y="0" width="760" height="480" rx="0" fill="#e7e5e4" />
+<rect x="0" y="250" width="760" height="230" rx="0" fill="#a16207" />
+<path d="M0 250 L760 250 L760 268 L0 268 Z" fill="#854d0e"/><rect x="560" y="170" width="80" height="96" rx="10" fill="#ffffff" stroke="#d6d3d1" stroke-width="2" />
+<path d="M640 192 q32 6 0 52" stroke="#d6d3d1" stroke-width="9" fill="none"/><rect x="566" y="176" width="68" height="12" rx="4" fill="#7c2d12" />
+<g transform="rotate(-8 180 300)"><rect x="80" y="260" width="200" height="140" rx="2" fill="#ffffff" stroke="#d6d3d1" stroke-width="1" />
+<line x1="100" y1="290" x2="260" y2="290" stroke="#cbd5e1" stroke-width="3" />
+<line x1="100" y1="310" x2="240" y2="310" stroke="#cbd5e1" stroke-width="3" />
+<line x1="100" y1="330" x2="250" y2="330" stroke="#cbd5e1" stroke-width="3" />
+</g><g transform="rotate(14 400 330)"><rect x="330" y="310" width="120" height="40" rx="8" fill="#111827" />
+<rect x="450" y="318" width="34" height="24" rx="2" fill="#9ca3af" />
+<rect x="460" y="324" width="6" height="5" rx="0" fill="#374151" />
+<rect x="472" y="324" width="6" height="5" rx="0" fill="#374151" />
+<text x="390" y="335" font-size="10" fill="#9ca3af" font-weight="700" text-anchor="middle" >USB 3.0 · 64GB</text>
+<line x1="330" y1="330" x2="296" y2="350" stroke="#111827" stroke-width="2" />
+</g><g transform="rotate(-6 250 370)"><rect x="160" y="345" width="200" height="66" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+<circle cx="172" cy="378" r="4" fill="#a16207"/>
+<text x="260" y="370" font-size="13" fill="#b91c1c" font-weight="800" text-anchor="middle" >CONFIDENTIAL</text>
+<text x="260" y="389" font-size="12.5" fill="#1f2937" font-weight="700" text-anchor="middle" >Faculty Salary</text>
+<text x="260" y="404" font-size="12.5" fill="#1f2937" font-weight="700" text-anchor="middle" >Adjustments 2026</text>
+</g><rect x="24" y="24" width="300" height="54" rx="8" fill="#ffffff" stroke="#d6d3d1" stroke-width="1" />
+<text x="40" y="48" font-size="14" fill="#1f2937" font-weight="700" text-anchor="start" >Faculty lounge, 7:30 AM</text>
+<text x="40" y="68" font-size="12.5" fill="#57534e" font-weight="normal" text-anchor="start" >Nobody else is in the room.</text>
+
+<g opacity="0.92"><rect x="522" y="456" width="232" height="18" rx="9" fill="#f0ad00"/><text x="638" y="469" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="middle" letter-spacing="0.4">SECUREMIND TRAINING SIMULATION</text></g>
+</svg>

@@ -70,11 +70,27 @@
             </div>
         @endforeach
     </div>
+    <div class="row g-3 mb-3">
+        @foreach ([
+            ['bi-inboxes', $s['phishing_detection_rate'].'%', 'Phishing emails detected', $s['inbox_attempts'].' inbox simulation attempts'],
+            ['bi-mortarboard', $s['exam_pass_rate'].'%', 'Final exam pass rate', $s['exam_attempts'].' attempts · avg '.$s['exam_average_score'].'%'],
+            ['bi-lightbulb', $s['pending_recommendations'], 'Pending follow-ups', $s['completed_recommendations'].' completed'],
+            ['bi-ui-checks', $s['pass_rate'].'%', 'Quiz pass rate', $s['quiz_attempts'].' quiz attempts'],
+        ] as [$icon, $value, $label, $note])
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card h-100">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="stat-icon"><i class="bi {{ $icon }}"></i></div>
+                        <div><div class="stat-value">{{ $value }}</div><div class="small text-muted">{{ $label }}</div><div class="small text-muted">{{ $note }}</div></div>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+    </div>
     <p class="small text-muted mb-4">
-        {{ $s['quiz_attempts'] }} quiz attempts (pass rate {{ $s['pass_rate'] }}%) ·
-        {{ $s['scenario_attempts'] }} scenario answers ·
-        {{ $s['pending_recommendations'] }} pending and {{ $s['completed_recommendations'] }} completed follow-up recommendations.
-        Completion rate = lessons completed ÷ (learners × lessons).
+        {{ $s['scenario_attempts'] }} scenario answers.
+        Completion rate = lessons completed ÷ (learners × lessons). Phishing detection = phishing emails flagged ÷ phishing emails seen in the inbox simulation.
+        The final exam covers every topic, so the topic filter does not apply to exam numbers.
     </p>
 
     {{-- Charts --}}
@@ -113,6 +129,30 @@
                 </tbody>
             </table>
         </div>
+    </div>
+
+    {{-- At-risk learners (overall risky behavior) --}}
+    <div class="card mb-4">
+        <div class="card-header"><i class="bi bi-person-exclamation text-danger me-1"></i> Learners at risk (need attention now)</div>
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead class="table-light"><tr><th>Learner</th><th>Department</th><th>Pending follow-ups</th><th class="text-center">Avg quiz score</th><th>Why</th></tr></thead>
+                <tbody>
+                    @forelse ($report['at_risk'] as $row)
+                        <tr>
+                            <td class="fw-semibold">{{ $row['name'] }}</td>
+                            <td class="small">{{ $row['department'] }}</td>
+                            <td class="small">{{ $row['pending_topics'] ?: '-' }}</td>
+                            <td class="text-center">{{ $row['average_score'] !== null ? $row['average_score'].'%' : '-' }}</td>
+                            <td class="small text-danger">{{ $row['reasons'] }}</td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="5"><div class="empty-state"><i class="bi bi-emoji-smile"></i>No learners at risk for these filters.</div></td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer bg-white small text-muted">At risk = 2+ pending follow-ups, an average latest quiz score below 70%, or phishing emails missed in the latest inbox simulation.</div>
     </div>
 
     {{-- Most-missed questions --}}

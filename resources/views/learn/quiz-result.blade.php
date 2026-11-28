@@ -51,6 +51,7 @@
                             <i class="bi {{ $answer->is_correct ? 'bi-check-circle-fill text-success' : 'bi-x-circle-fill text-danger' }} fs-5"></i>
                             <div class="fw-semibold">{{ $i + 1 }}. {{ $answer->question->question_text }}</div>
                         </div>
+                        <div class="ms-4">@include('partials.question-image', ['question' => $answer->question])</div>
                         <ul class="list-unstyled ms-4 mb-2">
                             @foreach ($answer->question->choices as $choice)
                                 <li class="small py-1

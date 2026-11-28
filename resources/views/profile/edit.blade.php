@@ -43,7 +43,14 @@
                 <div class="card-header">Change password</div>
                 <div class="card-body">
                     @if (session('status') === 'password-updated')
-                        <div class="alert alert-success py-2 small">Password updated.</div>
+                        <div class="alert alert-success py-2 small">
+                            Password updated.
+                            @if (session('sessions_ended'))
+                                {{ session('sessions_ended') }} other {{ Str::plural('device', session('sessions_ended')) }} {{ session('sessions_ended') === 1 ? 'was' : 'were' }} signed out.
+                            @else
+                                Any other signed-in devices were signed out.
+                            @endif
+                        </div>
                     @endif
                     <form method="POST" action="{{ route('password.update') }}">
                         @csrf
@@ -55,8 +62,10 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label" for="password">New password</label>
-                            <input id="password" type="password" name="password" class="form-control @error('password', 'updatePassword') is-invalid @enderror" autocomplete="new-password">
+                            <input id="password" type="password" name="password" class="form-control @error('password', 'updatePassword') is-invalid @enderror" autocomplete="new-password"
+                                   data-password-meter data-personal="{{ $user->name }} {{ Str::before($user->email, '@') }}">
                             @error('password', 'updatePassword')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            <div class="form-text">Use a long passphrase you do not use anywhere else. Changing it signs out your other devices.</div>
                         </div>
                         <div class="mb-3">
                             <label class="form-label" for="password_confirmation">Confirm new password</label>
@@ -65,6 +74,36 @@
                         <button class="btn btn-primary">Update password</button>
                     </form>
                 </div>
+            </div>
+        </div>
+
+        {{-- Recent sign-in activity (login protection) --}}
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-shield-lock me-1"></i> Recent sign-in and security activity</span>
+                    @if ($user->last_login_at)
+                        <span class="small text-muted fw-normal">Last sign-in {{ $user->last_login_at->format('M d, Y g:i A') }} from {{ $user->last_login_ip }}</span>
+                    @endif
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0">
+                        <thead class="table-light"><tr><th>When</th><th>Event</th><th>IP address</th><th>Device</th></tr></thead>
+                        <tbody>
+                            @forelse ($securityEvents as $event)
+                                <tr>
+                                    <td class="small text-nowrap">{{ $event->created_at->format('M d, Y g:i A') }}</td>
+                                    <td class="small"><span class="badge {{ $event->severityBadge() }}">{{ $event->event }}</span> {{ $event->description }}</td>
+                                    <td class="small">{{ $event->ip_address ?? '-' }}</td>
+                                    <td class="small">{{ $event->deviceLabel() }}</td>
+                                </tr>
+                            @empty
+                                <tr><td colspan="4" class="text-center text-muted small py-3">No security events yet.</td></tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer bg-white small text-muted">See a sign-in or failed attempt you do not recognize? Change your password now and report it to the IT Department.</div>
             </div>
         </div>
 

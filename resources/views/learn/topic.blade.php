@@ -116,8 +116,9 @@
                     @forelse ($topic->scenarios as $scenario)
                         @php($answer = $scenarioAnswers->get($scenario->id))
                         <a href="{{ route('learn.scenarios.show', $scenario) }}" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-                            <i class="bi {{ ['email' => 'bi-envelope', 'message' => 'bi-chat-dots', 'situation' => 'bi-person-exclamation'][$scenario->scenario_type] }} text-primary"></i>
+                            <i class="bi {{ $scenario->icon() }} text-primary" title="{{ $scenario->typeLabel() }}"></i>
                             <span>{{ $scenario->title }}</span>
+                            @if ($scenario->image_path)<i class="bi bi-image text-muted small" title="Includes an image"></i>@endif
                             @if ($answer)
                                 <span class="badge ms-auto {{ $answer->is_safe ? 'text-bg-success' : 'text-bg-danger' }}">{{ $answer->is_safe ? 'Safe choice' : 'Unsafe choice' }}</span>
                             @else
@@ -131,6 +132,20 @@
             </div>
         </div>
     </div>
+
+    {{-- Phishing inbox simulation (Phishing topic) --}}
+    @if ($topic->slug === 'phishing')
+        <div class="card mt-4 border-primary">
+            <div class="card-body d-flex flex-wrap align-items-center gap-3">
+                <div class="topic-icon"><i class="bi bi-inboxes"></i></div>
+                <div class="flex-grow-1">
+                    <div class="fw-semibold">Phishing Inbox Simulation <span class="badge sim-badge ms-1">TRAINING SIMULATION</span></div>
+                    <div class="small text-muted">A realistic mailbox with phishing and legitimate emails. Check senders, hover over links and flag each email.</div>
+                </div>
+                <a href="{{ route('learn.inbox.show') }}" class="btn btn-primary btn-sm"><i class="bi bi-envelope-open"></i> Open the inbox</a>
+            </div>
+        </div>
+    @endif
 
     {{-- Password-strength exercise (Weak Authentication Practices topic only) --}}
     @if ($topic->slug === 'weak-authentication')

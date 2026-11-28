@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" width="780" height="520" role="img" aria-label="Illustration: an employee taps an ID at the Records Room door while a visitor carrying boxes asks them to hold the door" font-family="&apos;Segoe UI&apos;, Roboto, Arial, Helvetica, sans-serif">
+<title>Illustration: an employee taps an ID at the Records Room door while a visitor carrying boxes asks them to hold the door</title>
+<rect width="780" height="520" fill="#e8edf3"/>
+<rect x="0" y="0" width="780" height="400" rx="0" fill="#e8edf3" />
+<rect x="0" y="400" width="780" height="120" rx="0" fill="#a3a9b3" />
+<line x1="0" y1="400" x2="-60" y2="520" stroke="#959ba5" stroke-width="2" />
+<line x1="90" y1="400" x2="30" y2="520" stroke="#959ba5" stroke-width="2" />
+<line x1="180" y1="400" x2="120" y2="520" stroke="#959ba5" stroke-width="2" />
+<line x1="270" y1="400" x2="210" y2="520" stroke="#959ba5" stroke-width="2" />
+<line x1="360" y1="400" x2="300" y2="520" stroke="#959ba5" stroke-width="2" />
+<line x1="450" y1="400" x2="390" y2="520" stroke="#959ba5" stroke-width="2" />
+<line x1="540" y1="400" x2="480" y2="520" stroke="#959ba5" stroke-width="2" />
+<line x1="630" y1="400" x2="570" y2="520" stroke="#959ba5" stroke-width="2" />
+<line x1="720" y1="400" x2="660" y2="520" stroke="#959ba5" stroke-width="2" />
+<line x1="810" y1="400" x2="750" y2="520" stroke="#959ba5" stroke-width="2" />
+<rect x="260" y="70" width="200" height="330" rx="2" fill="#8b5e34" stroke="#5b3a1d" stroke-width="3" />
+<rect x="276" y="86" width="168" height="120" rx="2" fill="#a5d8ff" stroke="#5b3a1d" stroke-width="3" />
+<rect x="272" y="230" width="176" height="46" rx="4" fill="#ffffff" stroke="#b91c1c" stroke-width="2" />
+<text x="360" y="250" font-size="15" fill="#b91c1c" font-weight="800" text-anchor="middle" >RECORDS ROOM</text>
+<text x="360" y="268" font-size="10.5" fill="#b91c1c" font-weight="700" text-anchor="middle" >AUTHORIZED PERSONNEL ONLY</text>
+<circle cx="430" cy="320" r="7" fill="#d4a017"/>
+<rect x="476" y="230" width="34" height="54" rx="4" fill="#1f2937" />
+<circle cx="493" cy="246" r="5" fill="#16a34a"/>
+<rect x="482" y="260" width="22" height="16" rx="2" fill="#374151" />
+<circle cx="560" cy="170" r="26" fill="#e0ac69"/>
+<rect x="530" y="196" width="60" height="120" rx="14" fill="#1e5bd8" />
+<rect x="534" y="316" width="22" height="84" rx="6" fill="#1f2937" />
+<rect x="564" y="316" width="22" height="84" rx="6" fill="#1f2937" />
+<path d="M532 220 Q500 240 505 262" stroke="#1e5bd8" stroke-width="16" fill="none" stroke-linecap="round"/><rect x="496" y="254" width="18" height="24" rx="2" fill="#ffffff" stroke="#0b2a6b" stroke-width="1.5" />
+<text x="560" y="432" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle" >Employee taps ID</text>
+<circle cx="680" cy="180" r="26" fill="#c68642"/>
+<rect x="650" y="206" width="60" height="118" rx="14" fill="#6b7280" />
+<rect x="654" y="324" width="22" height="76" rx="6" fill="#1f2937" />
+<rect x="684" y="324" width="22" height="76" rx="6" fill="#1f2937" />
+<rect x="612" y="210" width="74" height="52" rx="2" fill="#c8a06a" stroke="#8b6a3e" stroke-width="2" />
+<rect x="618" y="166" width="64" height="46" rx="2" fill="#d4ae78" stroke="#8b6a3e" stroke-width="2" />
+<line x1="612" y1="236" x2="686" y2="236" stroke="#8b6a3e" stroke-width="1.5" />
+<text x="680" y="432" font-size="13" fill="#1f2937" font-weight="600" text-anchor="middle" >Visitor, no ID shown</text>
+<rect x="560" y="40" width="210" height="92" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+<path d="M660 132 L672 152 L680 132 Z" fill="#ffffff" stroke="#94a3b8"/><rect x="661" y="128" width="18" height="6" rx="0" fill="#ffffff" />
+<text x="574" y="64" font-size="13" fill="#0f172a" font-weight="normal" text-anchor="start" >&quot;Hi! Can you hold the door? My</text>
+<text x="574" y="82" font-size="13" fill="#0f172a" font-weight="normal" text-anchor="start" >hands are full and my ID is in</text>
+<text x="574" y="100" font-size="13" fill="#0f172a" font-weight="normal" text-anchor="start" >my pocket. Thanks po!&quot;</text>
+<rect x="30" y="440" width="200" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+<text x="44" y="464" font-size="12.5" fill="#334155" font-weight="normal" text-anchor="start" >Student files are kept</text>
+<text x="44" y="484" font-size="12.5" fill="#334155" font-weight="normal" text-anchor="start" >inside this room.</text>
+
+<g opacity="0.92"><rect x="542" y="496" width="232" height="18" rx="9" fill="#f0ad00"/><text x="658" y="509" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="middle" letter-spacing="0.4">SECUREMIND TRAINING SIMULATION</text></g>
+</svg>

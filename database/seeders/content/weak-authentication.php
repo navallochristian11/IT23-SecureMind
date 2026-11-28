@@ -68,6 +68,32 @@ HTML,
 </ul>
 HTML,
         ],
+        [
+            'title' => 'MFA Fatigue, OTP Scams and Account Recovery',
+            'content' => <<<'HTML'
+<p>MFA stops most account takeovers, so attackers now try to trick you into <strong>approving their sign-in</strong> or <strong>handing over the code</strong>.</p>
+<h3>MFA fatigue ("push bombing")</h3>
+<p>The attacker already has your password and keeps triggering sign-in approvals, often late at night, hoping you tap <em>Approve</em> just to make them stop. Some will even call or message you pretending to be IT: "Please approve the prompt so we can fix your account."</p>
+<div class="warning"><strong>A prompt you did not start means your password is already known.</strong> Tap <strong>Deny</strong>, change your password from the official site, and report it to IT right away.</div>
+<h3>OTP scams</h3>
+<ul>
+  <li>A one-time password (OTP) authorizes a login or a payment. <strong>No real company or office will ever ask you to send it back.</strong></li>
+  <li>Read the OTP message itself: it usually says "Never share this code, even with our staff".</li>
+  <li>"Customer support" asking for the code "to cancel a transaction" is always a scam.</li>
+</ul>
+<h3>Sign-in alerts and account recovery</h3>
+<ul>
+  <li>Treat "new sign-in" alerts seriously. If it was not you, open the portal yourself (not through the email) and change your password.</li>
+  <li>Security questions such as "your first pet" can often be guessed from social media. Use made-up answers and store them in a password manager.</li>
+  <li>Keep your recovery email and phone number up to date so you can regain access quickly.</li>
+</ul>
+<h3>Shared and public computers</h3>
+<ul>
+  <li>Choose <strong>Never</strong> when a lab or library computer offers to save your password.</li>
+  <li>Always log out and close the browser. Lock your own screen with <kbd>Windows</kbd> + <kbd>L</kbd> when you step away.</li>
+</ul>
+HTML,
+        ],
     ],
 
     'followup' => [
@@ -118,6 +144,67 @@ HTML,
                 'correct' => 2,
                 'explanation' => 'Password managers store long unique passwords in an encrypted vault protected by one strong master password.',
             ],
+            // ---- Image-based questions (mock screenshots in public/images/training/weak-authentication) ----
+            [
+                'question' => 'You are woken up at 2 AM by these sign-in approval requests that you did not start. What is happening and what should you do?',
+                'image' => 'images/training/weak-authentication/mfa-fatigue.svg',
+                'image_alt' => 'Phone lock screen at 2:13 AM showing six Authenticator notifications asking to approve a sign-in to your University account',
+                'choices' => [
+                    'The app is glitching; approve one so the alerts stop',
+                    'Someone has your password and is trying MFA fatigue: deny them all, change your password and report it to IT',
+                    'It is a normal system update; ignore it',
+                    'Turn off MFA so the alerts stop',
+                ],
+                'correct' => 1,
+                'explanation' => 'MFA fatigue ("push bombing") floods you with prompts, hoping you approve one by mistake. The prompts prove your password is already known, so change it right away.',
+            ],
+            [
+                'question' => 'What is the security problem in this picture?',
+                'image' => 'images/training/weak-authentication/sticky-note.svg',
+                'image_alt' => 'Front desk monitor with a sticky note showing the portal username jdelacruz and password Summer2026!, same for email',
+                'choices' => [
+                    'The monitor is too old',
+                    'The password is written on a sticky note that visitors can read, and the same password is reused for email',
+                    'The username is too short',
+                    'There is no problem because the office is locked at night',
+                ],
+                'correct' => 1,
+                'explanation' => 'Anyone walking past the front desk can read and reuse the password, and "Summer2026!" is a predictable season + year pattern. Use a password manager and a different password for every account.',
+            ],
+            [
+                'question' => 'Juan uses the same password everywhere, and an online shop he used was breached. What attack is shown here?',
+                'image' => 'images/training/weak-authentication/password-reuse.svg',
+                'image_alt' => 'Diagram: a breached online shop leaks Juan\'s password and an attacker tool tries it on his school portal, email, e-wallet and social media',
+                'choices' => ['Brute force', 'Credential stuffing', 'Shoulder surfing', 'Tailgating'],
+                'correct' => 1,
+                'explanation' => 'Credential stuffing: automated tools try leaked email and password pairs on many other sites. Unique passwords (and MFA) stop one breach from becoming many.',
+            ],
+            [
+                'question' => 'You received both of these messages. What should you do with the 6-digit code?',
+                'image' => 'images/training/weak-authentication/otp-sms.svg',
+                'image_alt' => 'SMS with a PayWallet OTP that says never share it, followed by a message from an unknown number claiming to be support and asking for the code',
+                'choices' => [
+                    'Reply with the code so they can cancel the transfer',
+                    'Call the number back and read the code to them',
+                    'Never share it: the real OTP message itself says not to give it to anyone, including staff',
+                    'Share only the first three digits',
+                ],
+                'correct' => 2,
+                'explanation' => 'An OTP authorizes a login or a transaction. The "support" message is a scam designed to make you hand over the code. Check your account only through the official app.',
+            ],
+            [
+                'question' => 'You live in Davao and were asleep at 3:41 AM. You receive this alert from university.edu.ph. What should you do?',
+                'image' => 'images/training/weak-authentication/new-signin-alert.svg',
+                'image_alt' => 'Security alert email from no-reply@university.edu.ph about a new sign-in from Lagos, Nigeria at 3:41 AM',
+                'choices' => [
+                    'Ignore it; alerts like this are usually wrong',
+                    'Reply to the email with your password so IT can check',
+                    'Open the portal yourself (not through an email link), change your password, check your MFA settings and report it to IT',
+                    'Create a new account and stop using the old one',
+                ],
+                'correct' => 2,
+                'explanation' => 'This alert is legitimate (official domain, no request for your password), and it shows someone else signed in with your password. Act fast through official channels.',
+            ],
         ],
     ],
 
@@ -156,6 +243,39 @@ HTML,
                 ['JuanDC2004', false, 'Unsafe. Names and birth years are easy to find on social media and are among the first guesses attackers try.'],
                 ['The same password I use for Facebook', false, 'Unsafe. If Facebook or any site with that password is breached, attackers will try it on your school account (credential stuffing).'],
                 ['Blue-Mango-Rides-7-Jeepneys!', true, 'Safe! A long, unique passphrase of random words is strong and easy to remember. Add MFA for even better protection.'],
+            ],
+        ],
+        [
+            'title' => '2 AM Sign-in Approvals',
+            'type' => 'message',
+            'content' => <<<'HTML'
+<div class="chat-header"><i class="bi bi-phone-vibrate"></i> Lock screen notifications · 2:14 AM</div>
+<div class="chat-bubble"><small>Authenticator · 2:09 AM</small><strong>Approve sign-in?</strong> University account · Location: unknown</div>
+<div class="chat-bubble"><small>Authenticator · 2:11 AM</small><strong>Approve sign-in?</strong> University account · Location: unknown</div>
+<div class="chat-bubble"><small>Authenticator · 2:13 AM</small><strong>Approve sign-in?</strong> University account · Location: unknown</div>
+<div class="chat-bubble"><small>+63 998 *** 7731 · 2:14 AM</small>Hi, this is IT Security. We are fixing a problem on your account tonight. Please tap APPROVE on the next prompt so the notifications will stop. Thanks!</div>
+HTML,
+            'options' => [
+                ['Tap Approve on the next prompt so the notifications stop and I can sleep', false, 'Unsafe. Approving lets the attacker into your account. Repeated prompts plus a "please approve" message is a textbook MFA fatigue attack.'],
+                ['Deny every prompt, change my password from the official portal now, and report it to IT', true, 'Safe! The prompts prove your password is known. Denying blocks the sign-in, and changing the password stops new attempts. IT can check for other compromised accounts.'],
+                ['Ignore them and check in the morning', false, 'Unsafe. The attacker keeps trying, and a sleepy tap on Approve later would let them in. Act now: deny, change the password, report.'],
+                ['Reply to the "IT Security" number to ask why they need access', false, 'Unsafe. Talking to the attacker only gives them a chance to pressure you further. Real IT staff never ask you to approve a prompt you did not start.'],
+            ],
+        ],
+        [
+            'title' => 'Shared Lab Computer: Save Password?',
+            'type' => 'situation',
+            'image' => 'images/training/scenarios/save-password-prompt.svg',
+            'image_alt' => 'Browser on Computer Lab 3, PC-14, offering to save the student portal password',
+            'content' => <<<'HTML'
+<h4 class="text-navy"><i class="bi bi-pc-display"></i> Computer Lab 3, PC-14</h4>
+<p>You signed in to the Student Portal on a lab computer that every class uses. The browser asks whether to <strong>save your password</strong>. Your next class starts in two minutes.</p>
+HTML,
+            'options' => [
+                ['Click Save, so logging in is faster next time', false, 'Unsafe. The next student on PC-14 could open your portal, grades and personal data, or view the saved password in the browser settings.'],
+                ['Click Never, then log out of the portal and close the browser before leaving', true, 'Safe! On shared computers never save passwords, always log out, and close the browser so no session stays open.'],
+                ['Click Save now and delete it from the browser settings later', false, 'Unsafe. "Later" is easy to forget, and anyone who uses the computer in the meantime has access.'],
+                ['Click Never but leave the portal open because the next class may need the computer', false, 'Unsafe. An open session is just as dangerous as a saved password. Always log out on shared computers.'],
             ],
         ],
     ],

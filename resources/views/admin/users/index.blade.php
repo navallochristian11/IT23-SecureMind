@@ -45,7 +45,7 @@
         <div class="table-responsive">
             <table class="table table-hover mb-0">
                 <thead class="table-light">
-                    <tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Status</th><th class="text-end">Actions</th></tr>
+                    <tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Status</th><th>Last sign-in</th><th class="text-end">Actions</th></tr>
                 </thead>
                 <tbody>
                     @forelse ($users as $user)
@@ -63,6 +63,13 @@
                                     <span class="badge text-bg-secondary">Deactivated</span>
                                 @endif
                             </td>
+                            <td class="small text-nowrap">
+                                @if ($user->last_login_at)
+                                    {{ $user->last_login_at->diffForHumans() }}<div class="text-muted">{{ $user->last_login_ip }}</div>
+                                @else
+                                    <span class="text-muted">Never</span>
+                                @endif
+                            </td>
                             <td class="text-end text-nowrap">
                                 <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-sm btn-outline-primary" title="Edit"><i class="bi bi-pencil"></i></a>
                                 @unless ($user->is(auth()->user()))
@@ -74,7 +81,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="6"><div class="empty-state"><i class="bi bi-people"></i>No users found.</div></td></tr>
+                        <tr><td colspan="7"><div class="empty-state"><i class="bi bi-people"></i>No users found.</div></td></tr>
                     @endforelse
                 </tbody>
             </table>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Manage;
 
+use App\Http\Controllers\Concerns\StoresTrainingImages;
 use App\Http\Controllers\Controller;
 use App\Models\Scenario;
 use App\Models\Topic;
@@ -15,6 +16,8 @@ use Illuminate\View\View;
 /** Scenarios are edited together with their 2-4 answer options. */
 class ScenarioController extends Controller
 {
+    use StoresTrainingImages;
+
     private const MAX_OPTIONS = 4;
 
     public function index(Request $request): View
@@ -42,6 +45,7 @@ class ScenarioController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $this->validated($request);
+        $data['scenario']['image_path'] = $this->handleImageUpload($request, null);
 
         $scenario = DB::transaction(function () use ($data) {
             $scenario = Scenario::create($data['scenario']);
@@ -74,6 +78,7 @@ class ScenarioController extends Controller
     public function update(Request $request, Scenario $scenario): RedirectResponse
     {
         $data = $this->validated($request);
+        $data['scenario']['image_path'] = $this->handleImageUpload($request, $scenario->image_path);
 
         DB::transaction(function () use ($data, $scenario) {
             $scenario->update($data['scenario']);
@@ -100,6 +105,7 @@ class ScenarioController extends Controller
 
     public function destroy(Scenario $scenario): RedirectResponse
     {
+        $this->deleteUploadedImage($scenario->image_path);
         $scenario->delete();
 
         return redirect()->route('manage.scenarios.index')->with('success', 'Scenario deleted.');
@@ -117,8 +123,10 @@ class ScenarioController extends Controller
             'options.*.id' => ['nullable', 'integer'],
             'options.*.option_text' => ['nullable', 'string', 'max:255'],
             'options.*.feedback' => ['nullable', 'required_with:options.*.option_text', 'string', 'max:1000'],
+            ...$this->imageRules(),
         ], [
             'options.*.feedback.required_with' => 'Write feedback explaining why this option is safe or unsafe.',
+            'image.mimes' => 'Upload a JPG, PNG, WEBP or GIF image (SVG files are not allowed for security reasons).',
         ]);
 
         $options = collect($request->input('options', []))
@@ -138,7 +146,7 @@ class ScenarioController extends Controller
         }
 
         return [
-            'scenario' => $request->only(['topic_id', 'title', 'scenario_type', 'setup_content']),
+            'scenario' => $request->only(['topic_id', 'title', 'scenario_type', 'setup_content', 'image_alt']),
             'options' => $options->all(),
         ];
     }

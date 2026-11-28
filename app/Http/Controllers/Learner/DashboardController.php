@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Learner;
 
 use App\Http\Controllers\Controller;
 use App\Models\Assignment;
+use App\Models\Exam;
+use App\Models\InboxEmail;
 use App\Models\Topic;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -36,6 +38,7 @@ class DashboardController extends Controller
         });
 
         $pendingRecommendations = $user->recommendations()->pending()->with('topic')->latest()->get();
+        $exam = Exam::current();
 
         return view('learn.dashboard', [
             'cards' => $cards,
@@ -43,9 +46,22 @@ class DashboardController extends Controller
             'stats' => [
                 'lessons_done' => $user->lessonCompletions()->count(),
                 'quizzes_passed' => $user->quizAttempts()->where('passed', true)->distinct('quiz_id')->count('quiz_id'),
-                'certificates' => $cards->where('completed', true)->count(),
+                'certificates' => $user->certificates()->count(),
                 'pending' => $pendingRecommendations->count(),
             ],
+            'inbox' => [
+                'emails' => InboxEmail::count(),
+                'latest' => $user->inboxAttempts()->latest('id')->first(),
+            ],
+            'exam' => $exam ? [
+                'exam' => $exam,
+                'completed_topics' => $cards->where('completed', true)->count(),
+                'total_topics' => $cards->filter(fn ($c) => $c['topic']->quiz)->count(),
+                'unlocked' => $user->canTakeFinalExam(),
+                'best' => $user->examAttempts()->whereNotNull('submitted_at')->max('score'),
+                'passed' => $user->examAttempts()->where('passed', true)->exists(),
+            ] : null,
+            'previousLogin' => session('previous_login'),
         ]);
     }
 }

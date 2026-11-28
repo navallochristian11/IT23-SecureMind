@@ -70,14 +70,16 @@
     <section class="py-5 bg-white border-top border-bottom">
         <div class="container">
             <h2 class="h3 page-title text-center mb-4">How SecureMind works</h2>
-            <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-lg-6">
+            <div class="row g-3 row-cols-2 row-cols-md-4">
                 @foreach ([
-                    ['bi-box-arrow-in-right', 'Log in', 'Learners, trainers and admins each get their own dashboard.'],
-                    ['bi-journal-text', 'Take lessons', 'Short lessons on each cyberattack topic.'],
-                    ['bi-ui-checks', 'Quizzes & scenarios', 'Answer quizzes and safe simulated attacks.'],
-                    ['bi-clipboard-data', 'Record scores', 'Every score and choice is saved per topic.'],
-                    ['bi-lightbulb', 'Follow-up training', 'Missed topics get a review lesson and a retake.'],
-                    ['bi-bar-chart-line', 'Reports', 'Admins see awareness gaps by department and topic.'],
+                    ['bi-lock', 'Login & role verification', 'Learners, trainers and admins sign in; the system checks their role and department.'],
+                    ['bi-window-stack', 'View assigned modules', 'The dashboard lists phishing, social engineering, unsafe downloads and password modules.'],
+                    ['bi-journal-text', 'Study lessons', 'Short lessons explain each attack, its warning signs and safe practices.'],
+                    ['bi-ui-checks', 'Quizzes & safe scenarios', 'Image-based quizzes, a phishing inbox and simulated attacks.'],
+                    ['bi-database-check', 'Record scores', 'Lesson completion, quiz, inbox, scenario and exam results per user and topic.'],
+                    ['bi-search', 'Analyze missed topics', 'Find topics answered wrong or scored below the passing mark.'],
+                    ['bi-arrow-repeat', 'Recommend follow-up', 'Review lessons and quiz retakes are assigned automatically.'],
+                    ['bi-bar-chart-line', 'Aggregate reports', 'Completion and scores by department and topic, exported as PDF/CSV.'],
                 ] as $i => [$icon, $title, $text])
                     <div class="col">
                         <div class="flow-step">
@@ -106,6 +108,7 @@
 
     <footer class="py-4 text-center text-muted small border-top bg-white">
         SecureMind: A Web-Based Security Awareness and Training Portal · IT23 System Administration and Maintenance
+        · <a href="{{ route('certificates.verify.form') }}"><i class="bi bi-qr-code-scan"></i> Verify a certificate</a>
     </footer>
 </body>
 </html>

@@ -20,7 +20,7 @@
 
     <div class="row">
         <div class="col-xl-8">
-            <form method="POST" action="{{ $question->exists ? route('manage.questions.update', $question) : route('manage.questions.store') }}" class="card">
+            <form method="POST" action="{{ $question->exists ? route('manage.questions.update', $question) : route('manage.questions.store') }}" class="card" enctype="multipart/form-data">
                 @csrf
                 @if ($question->exists) @method('PUT') @endif
                 <input type="hidden" name="quiz_id" value="{{ $quiz->id }}">
@@ -30,6 +30,27 @@
                         <label class="form-label" for="question_text">Question</label>
                         <textarea id="question_text" name="question_text" rows="2" class="form-control @error('question_text') is-invalid @enderror">{{ old('question_text', $question->question_text) }}</textarea>
                         @error('question_text')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+
+                    {{-- Optional image: a screenshot learners must analyze (phishing email, fake login page, pop-up...) --}}
+                    <div class="mb-3 border rounded p-3 bg-light">
+                        <label class="form-label" for="image"><i class="bi bi-image"></i> Image <span class="text-muted small">(optional: JPG, PNG, WEBP or GIF, max 2 MB)</span></label>
+                        @if ($question->imageUrl())
+                            <div class="d-flex gap-3 align-items-start mb-2">
+                                <img src="{{ $question->imageUrl() }}" alt="" class="border rounded zoomable" style="max-width: 220px; max-height: 140px;">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="remove_image" value="1" id="remove_image">
+                                    <label class="form-check-label small" for="remove_image">Remove this image</label>
+                                </div>
+                            </div>
+                        @endif
+                        <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" class="form-control @error('image') is-invalid @enderror">
+                        @error('image')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        <input name="image_alt" class="form-control form-control-sm mt-2 @error('image_alt') is-invalid @enderror" maxlength="255" placeholder="Short description of the image (for screen readers)" value="{{ old('image_alt', $question->image_alt) }}">
+                        <div class="form-text">
+                            Use screenshots of <strong>simulated</strong> attacks only, with personal data removed. Images are cleaned of hidden metadata when uploaded.
+                            SVG files are refused because they can contain scripts.
+                        </div>
                     </div>
 
                     <label class="form-label">Choices <span class="text-muted small">(select the correct one)</span></label>

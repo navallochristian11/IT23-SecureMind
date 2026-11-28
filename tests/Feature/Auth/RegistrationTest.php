@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Models\Department;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -18,14 +19,14 @@ class RegistrationTest extends TestCase
 
     public function test_new_users_can_register(): void
     {
-        $department = \App\Models\Department::create(['name' => 'College of Computer Studies']);
+        $department = Department::create(['name' => 'College of Computer Studies']);
 
         $response = $this->post('/register', [
             'name' => 'Test User',
             'email' => 'test@example.com',
             'department_id' => $department->id,
-            'password' => 'Password123',
-            'password_confirmation' => 'Password123',
+            'password' => 'Blue-Mango-Rides-7-Jeepneys!',
+            'password_confirmation' => 'Blue-Mango-Rides-7-Jeepneys!',
         ]);
 
         $this->assertAuthenticated();

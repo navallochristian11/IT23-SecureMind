@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsContentChanges;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Assignment extends Model
 {
+    use LogsContentChanges;
+
     protected $fillable = ['topic_id', 'assigned_by', 'department_id', 'user_id', 'due_date'];
 
     protected function casts(): array
@@ -45,6 +48,11 @@ class Assignment extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function activityLabel(): string
+    {
+        return ($this->topic?->name ?? 'Topic').' for '.$this->targetLabel();
     }
 
     /** "College of Business" or "Juan Dela Cruz" - whoever received the assignment. */

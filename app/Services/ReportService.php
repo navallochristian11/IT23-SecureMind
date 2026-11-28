@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Models\Department;
+use App\Models\ExamAttempt;
+use App\Models\InboxAttempt;
 use App\Models\LessonCompletion;
 use App\Models\QuizAttempt;
 use App\Models\Recommendation;
@@ -20,7 +22,9 @@ use Illuminate\Support\Facades\DB;
 class ReportService
 {
     private array $filters;
+
     private Collection $learnerIds;
+
     private Collection $topics;
 
     public function build(array $filters): array
@@ -38,6 +42,8 @@ class ReportService
 
         $quizAttempts = $this->quizAttempts($this->learnerIds, $this->topics);
         $scenarioAttempts = $this->scenarioAttempts($this->learnerIds, $this->topics);
+        $inbox = $this->inboxStats();
+        $exam = $this->examStats();
 
         return [
             'summary' => [
@@ -48,12 +54,18 @@ class ReportService
                 'pass_rate' => $this->percent($quizAttempts->where('passed', true)->count(), $quizAttempts->count()),
                 'scenario_attempts' => $scenarioAttempts->count(),
                 'unsafe_rate' => $this->percent($scenarioAttempts->where('is_safe', false)->count(), $scenarioAttempts->count()),
+                'inbox_attempts' => $inbox['attempts'],
+                'phishing_detection_rate' => $inbox['detection_rate'],
+                'exam_attempts' => $exam['attempts'],
+                'exam_average_score' => $exam['average_score'],
+                'exam_pass_rate' => $exam['pass_rate'],
                 'pending_recommendations' => $this->recommendations('pending'),
                 'completed_recommendations' => $this->recommendations('completed'),
             ],
             'by_topic' => $this->byTopic(),
             'by_department' => $this->byDepartment(),
             'most_missed' => $this->mostMissedQuestions(),
+            'at_risk' => $this->atRiskLearners(),
         ];
     }
 
@@ -132,6 +144,96 @@ class ReportService
             'answered' => (int) $row->answered,
             'miss_rate' => $this->percent((int) $row->wrong, (int) $row->answered),
         ])->all();
+    }
+
+    /**
+     * Phishing inbox simulation: detection rate = phishing emails correctly flagged / phishing emails seen.
+     * Uses the emails of the selected topic(s).
+     */
+    private function inboxStats(): array
+    {
+        $phishingAnswers = DB::table('inbox_attempt_answers')
+            ->join('inbox_attempts', 'inbox_attempts.id', '=', 'inbox_attempt_answers.inbox_attempt_id')
+            ->join('inbox_emails', 'inbox_emails.id', '=', 'inbox_attempt_answers.inbox_email_id')
+            ->whereIn('inbox_attempts.user_id', $this->learnerIds)
+            ->whereIn('inbox_emails.topic_id', $this->topics->pluck('id'))
+            ->where('inbox_emails.is_phishing', true);
+        $this->applyDates($phishingAnswers, 'inbox_attempts.created_at');
+
+        $attempts = InboxAttempt::whereIn('user_id', $this->learnerIds);
+        $this->applyDates($attempts, 'created_at');
+
+        $seen = (clone $phishingAnswers)->count();
+        $caught = (clone $phishingAnswers)->where('inbox_attempt_answers.marked_phishing', true)->count();
+
+        return ['attempts' => $attempts->count(), 'detection_rate' => $this->percent($caught, $seen)];
+    }
+
+    /** Final exam results (the exam covers every topic, so the topic filter does not apply). */
+    private function examStats(): array
+    {
+        $query = ExamAttempt::whereIn('user_id', $this->learnerIds)->whereNotNull('submitted_at');
+        $this->applyDates($query, 'submitted_at');
+        $attempts = $query->get(['score', 'passed']);
+
+        return [
+            'attempts' => $attempts->count(),
+            'average_score' => round((float) $attempts->avg('score'), 1),
+            'pass_rate' => $this->percent($attempts->where('passed', true)->count(), $attempts->count()),
+        ];
+    }
+
+    /**
+     * "Overall risky behavior" from the proposal: learners who need attention now.
+     * A learner is at risk when they have 2+ pending follow-ups, an average latest quiz score below 70%,
+     * or missed phishing emails in their latest inbox simulation.
+     */
+    private function atRiskLearners(): array
+    {
+        $topicIds = $this->topics->pluck('id');
+        $quizIds = $this->topics->pluck('quiz.id')->filter();
+
+        return User::learners()
+            ->whereIn('id', $this->learnerIds)
+            ->with([
+                'department',
+                'recommendations' => fn ($q) => $q->pending()->whereIn('topic_id', $topicIds)->with('topic:id,name'),
+                'quizAttempts' => fn ($q) => $q->whereIn('quiz_id', $quizIds)->latest('id'),
+                'inboxAttempts' => fn ($q) => $q->latest('id'),
+            ])
+            ->get()
+            ->map(function (User $learner) {
+                $latestScores = $learner->quizAttempts->unique('quiz_id')->pluck('score');
+                $average = $latestScores->isNotEmpty() ? (int) round($latestScores->avg()) : null;
+                $missed = (int) ($learner->inboxAttempts->first()?->missed_phishing ?? 0);
+                $pending = $learner->recommendations;
+
+                $reasons = [];
+                if ($pending->count() >= 2) {
+                    $reasons[] = $pending->count().' pending follow-ups';
+                }
+                if ($average !== null && $average < 70) {
+                    $reasons[] = "average quiz score {$average}%";
+                }
+                if ($missed > 0) {
+                    $reasons[] = "missed {$missed} phishing email(s)";
+                }
+
+                return [
+                    'name' => $learner->name,
+                    'department' => $learner->department?->name ?? '-',
+                    'pending_topics' => $pending->pluck('topic.name')->implode(', '),
+                    'average_score' => $average,
+                    'reasons' => implode('; ', $reasons),
+                    'risk' => $pending->count() * 2 + ($average !== null && $average < 70 ? 2 : 0) + ($missed > 0 ? 1 : 0),
+                ];
+            })
+            ->filter(fn ($row) => $row['reasons'] !== '')
+            ->sortByDesc('risk')
+            ->take(10)
+            ->values()
+            ->map(fn ($row) => collect($row)->except('risk')->all())
+            ->all();
     }
 
     /** Completion rate = lessons completed / (learners x regular lessons) x 100. */

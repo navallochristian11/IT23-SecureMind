@@ -15,9 +15,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /** Aggregate reports by department, topic and date range, with PDF and CSV export. */
 class ReportController extends Controller
 {
-    public function __construct(private ReportService $reports)
-    {
-    }
+    public function __construct(private ReportService $reports) {}
 
     public function index(Request $request): View
     {
@@ -39,7 +37,7 @@ class ReportController extends Controller
             'report' => $this->reports->build($filters),
             'filterText' => $this->reports->describeFilters($filters),
             'generatedAt' => now(),
-        ])->download('securemind-report-'.now()->format('Y-m-d').'.pdf');
+        ])->setOption('isFontSubsettingEnabled', true)->download('securemind-report-'.now()->format('Y-m-d').'.pdf');
     }
 
     public function csv(Request $request): StreamedResponse
@@ -50,40 +48,61 @@ class ReportController extends Controller
 
         return response()->streamDownload(function () use ($report, $filterText) {
             $out = fopen('php://output', 'w');
+            $put = fn (array $row) => fputcsv($out, array_map([self::class, 'csvCell'], $row));
 
-            fputcsv($out, ['SecureMind Security Awareness Report']);
-            fputcsv($out, [$filterText]);
-            fputcsv($out, ['Generated', now()->format('Y-m-d H:i')]);
-            fputcsv($out, []);
+            $put(['SecureMind Security Awareness Report']);
+            $put([$filterText]);
+            $put(['Generated', now()->format('Y-m-d H:i')]);
+            $put([]);
 
-            fputcsv($out, ['SUMMARY']);
+            $put(['SUMMARY']);
             foreach ($report['summary'] as $key => $value) {
-                fputcsv($out, [ucwords(str_replace('_', ' ', $key)), $value]);
+                $put([ucwords(str_replace('_', ' ', $key)), $value]);
             }
-            fputcsv($out, []);
+            $put([]);
 
-            fputcsv($out, ['BY TOPIC']);
-            fputcsv($out, ['Topic', 'Completion Rate %', 'Average Score %', 'Quiz Attempts', 'Pass Rate %', 'Unsafe Choices %']);
+            $put(['BY TOPIC']);
+            $put(['Topic', 'Completion Rate %', 'Average Score %', 'Quiz Attempts', 'Pass Rate %', 'Unsafe Choices %']);
             foreach ($report['by_topic'] as $row) {
-                fputcsv($out, array_values($row));
+                $put(array_values($row));
             }
-            fputcsv($out, []);
+            $put([]);
 
-            fputcsv($out, ['BY DEPARTMENT']);
-            fputcsv($out, ['Department', 'Learners', 'Completion Rate %', 'Average Score %']);
+            $put(['BY DEPARTMENT']);
+            $put(['Department', 'Learners', 'Completion Rate %', 'Average Score %']);
             foreach ($report['by_department'] as $row) {
-                fputcsv($out, array_values($row));
+                $put(array_values($row));
             }
-            fputcsv($out, []);
+            $put([]);
 
-            fputcsv($out, ['MOST-MISSED QUESTIONS']);
-            fputcsv($out, ['Question', 'Topic', 'Wrong Answers', 'Times Answered', 'Miss Rate %']);
+            $put(['MOST-MISSED QUESTIONS']);
+            $put(['Question', 'Topic', 'Wrong Answers', 'Times Answered', 'Miss Rate %']);
             foreach ($report['most_missed'] as $row) {
-                fputcsv($out, array_values($row));
+                $put(array_values($row));
+            }
+            $put([]);
+
+            $put(['AT-RISK LEARNERS']);
+            $put(['Learner', 'Department', 'Pending Follow-up Topics', 'Average Quiz Score %', 'Why']);
+            foreach ($report['at_risk'] as $row) {
+                $put(array_values($row));
             }
 
             fclose($out);
         }, 'securemind-report-'.now()->format('Y-m-d').'.csv', ['Content-Type' => 'text/csv']);
+    }
+
+    /**
+     * CSV/formula injection protection: a cell that starts with = + - @ (or a tab/CR) would run as a
+     * formula in Excel. Learner names are typed by users at registration, so such cells are prefixed with '.
+     */
+    public static function csvCell(mixed $value): mixed
+    {
+        if (is_string($value) && $value !== '' && in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'".$value;
+        }
+
+        return $value;
     }
 
     /** Read and validate the report filters from the query string. */

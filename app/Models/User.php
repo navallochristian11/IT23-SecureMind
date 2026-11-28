@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Collection;
 
 class User extends Authenticatable
 {
@@ -25,6 +26,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'last_login_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
         ];
@@ -89,6 +91,26 @@ class User extends Authenticatable
         return $this->hasMany(Assignment::class);
     }
 
+    public function inboxAttempts(): HasMany
+    {
+        return $this->hasMany(InboxAttempt::class);
+    }
+
+    public function examAttempts(): HasMany
+    {
+        return $this->hasMany(ExamAttempt::class);
+    }
+
+    public function certificates(): HasMany
+    {
+        return $this->hasMany(Certificate::class);
+    }
+
+    public function activityLogs(): HasMany
+    {
+        return $this->hasMany(ActivityLog::class);
+    }
+
     // ---------- Progress helpers (used by dashboards, certificates, monitoring) ----------
 
     /** IDs of every lesson this user has completed. */
@@ -131,5 +153,24 @@ class User extends Authenticatable
     public function hasCompletedTopic(Topic $topic): bool
     {
         return $this->topicProgress($topic) === 100 && $this->hasPassedQuiz($topic);
+    }
+
+    /**
+     * Topics that count toward the final exam (every topic that has a quiz), each with a "completed" flag.
+     *
+     * @return Collection<int, array{topic: Topic, completed: bool}>
+     */
+    public function examReadiness(): Collection
+    {
+        return Topic::has('quiz')->with('quiz')->orderBy('id')->get()
+            ->map(fn (Topic $topic) => ['topic' => $topic, 'completed' => $this->hasCompletedTopic($topic)]);
+    }
+
+    /** The final exam unlocks after every topic is completed (all lessons + passed quiz). */
+    public function canTakeFinalExam(): bool
+    {
+        $readiness = $this->examReadiness();
+
+        return $readiness->isNotEmpty() && $readiness->every(fn ($row) => $row['completed']);
     }
 }

@@ -33,9 +33,13 @@
 
         <div class="mb-3">
             <label for="password" class="form-label">Password</label>
-            <input id="password" type="password" name="password" class="form-control @error('password') is-invalid @enderror" required autocomplete="new-password">
-            <div class="form-text">At least 8 characters with letters and numbers. A long passphrase is best.</div>
-            @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            <div class="input-group has-validation">
+                <input id="password" type="password" name="password" class="form-control @error('password') is-invalid @enderror" required autocomplete="new-password"
+                       data-password-meter data-personal-fields="name,email">
+                <button class="btn btn-outline-secondary" type="button" data-toggle-password="#password" aria-label="Show password"><i class="bi bi-eye"></i></button>
+                @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            </div>
+            <div class="form-text">At least 8 characters with letters and numbers. Common passwords and your own name are not allowed. A long passphrase is best.</div>
         </div>
 
         <div class="mb-4">

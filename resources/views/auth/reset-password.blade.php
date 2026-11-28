@@ -16,8 +16,10 @@
 
         <div class="mb-3">
             <label for="password" class="form-label">New password</label>
-            <input id="password" type="password" name="password" class="form-control @error('password') is-invalid @enderror" required autocomplete="new-password">
+            <input id="password" type="password" name="password" class="form-control @error('password') is-invalid @enderror" required autocomplete="new-password"
+                   data-password-meter data-personal-fields="email">
             @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            <div class="form-text">Resetting your password signs you out of every other device.</div>
         </div>
 
         <div class="mb-4">

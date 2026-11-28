@@ -34,10 +34,15 @@
             <td><div class="value">{{ $s['unsafe_rate'] }}%</div>Unsafe scenario choices</td>
         </tr>
     </table>
-    <p class="muted">
-        {{ $s['quiz_attempts'] }} quiz attempts (pass rate {{ $s['pass_rate'] }}%), {{ $s['scenario_attempts'] }} scenario answers,
-        {{ $s['pending_recommendations'] }} pending / {{ $s['completed_recommendations'] }} completed follow-up recommendations.
-    </p>
+    <table class="stats" style="margin-top: 6px;">
+        <tr>
+            <td><div class="value">{{ $s['phishing_detection_rate'] }}%</div>Phishing emails detected ({{ $s['inbox_attempts'] }} inbox attempts)</td>
+            <td><div class="value">{{ $s['exam_pass_rate'] }}%</div>Final exam pass rate ({{ $s['exam_attempts'] }} attempts)</td>
+            <td><div class="value">{{ $s['pass_rate'] }}%</div>Quiz pass rate ({{ $s['quiz_attempts'] }} attempts)</td>
+            <td><div class="value">{{ $s['pending_recommendations'] }}</div>Pending follow-ups ({{ $s['completed_recommendations'] }} completed)</td>
+        </tr>
+    </table>
+    <p class="muted">{{ $s['scenario_attempts'] }} scenario answers. The final exam covers every topic, so the topic filter does not apply to exam numbers.</p>
 
     <h2>Results by topic</h2>
     <table>
@@ -66,6 +71,22 @@
                 <td class="center">{{ $row['average_score'] }}%</td>
             </tr>
         @endforeach
+    </table>
+
+    <h2>Learners at risk</h2>
+    <table>
+        <tr><th>Learner</th><th>Department</th><th>Pending follow-ups</th><th class="center">Avg score</th><th>Why</th></tr>
+        @forelse ($report['at_risk'] as $row)
+            <tr>
+                <td>{{ $row['name'] }}</td>
+                <td>{{ $row['department'] }}</td>
+                <td>{{ $row['pending_topics'] ?: '-' }}</td>
+                <td class="center">{{ $row['average_score'] !== null ? $row['average_score'].'%' : '-' }}</td>
+                <td>{{ $row['reasons'] }}</td>
+            </tr>
+        @empty
+            <tr><td colspan="5" class="center muted">No learners at risk for these filters.</td></tr>
+        @endforelse
     </table>
 
     <h2>Most-missed questions</h2>

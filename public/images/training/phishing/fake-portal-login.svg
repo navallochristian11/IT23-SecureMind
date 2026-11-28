@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" width="820" height="520" role="img" aria-label="Mock browser: a student portal sign-in page on the domain portal-login.co with a padlock icon" font-family="&apos;Segoe UI&apos;, Roboto, Arial, Helvetica, sans-serif">
+<title>Mock browser: a student portal sign-in page on the domain portal-login.co with a padlock icon</title>
+<rect width="820" height="520" fill="#cbd5e1"/>
+<rect x="10" y="10" width="800" height="500" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+<path d="M20 10 H800 a10 10 0 0 1 10 10 V88 H10 V20 a10 10 0 0 1 10 -10 Z" fill="#dfe3ea"/>
+<path d="M24 48 V26 a6 6 0 0 1 6 -6 H260 a6 6 0 0 1 6 6 V48 Z" fill="#ffffff"/>
+<circle cx="40" cy="34" r="6" fill="#1e5bd8"/>
+<text x="52" y="39" font-size="12" fill="#0f172a" font-weight="normal" text-anchor="start" >Student Portal - Sign in</text>
+<text x="248" y="39" font-size="14" fill="#64748b" font-weight="normal" text-anchor="start" >×</text>
+<text x="280" y="40" font-size="18" fill="#475569" font-weight="normal" text-anchor="start" >+</text>
+<line x1="718" y1="32" x2="728" y2="32" stroke="#475569" stroke-width="1.2" />
+<rect x="748" y="27" width="10" height="10" rx="0" fill="none" stroke="#475569" stroke-width="1.2" />
+<line x1="776" y1="27" x2="786" y2="37" stroke="#475569" stroke-width="1.2" />
+<line x1="786" y1="27" x2="776" y2="37" stroke="#475569" stroke-width="1.2" />
+<rect x="11" y="48" width="798" height="40" rx="0" fill="#ffffff" />
+<text x="26" y="74" font-size="16" fill="#64748b" font-weight="normal" text-anchor="start" >←</text>
+<text x="50" y="74" font-size="16" fill="#cbd5e1" font-weight="normal" text-anchor="start" >→</text>
+<text x="74" y="74" font-size="16" fill="#64748b" font-weight="normal" text-anchor="start" >⟳</text>
+<rect x="102" y="55" width="660" height="26" rx="13" fill="#f1f5f9" />
+<g transform="translate(116 60)"><path d="M3 7 V5 a4 4 0 0 1 8 0 V7" fill="none" stroke="#475569" stroke-width="1.8"/><rect x="1" y="7" width="12" height="9" rx="1.6" fill="#475569"/></g>
+<text x="136" y="73" font-size="13.5" font-family="Consolas, &apos;Courier New&apos;, monospace"><tspan fill="#64748b" font-weight="normal">https://</tspan><tspan fill="#0f172a" font-weight="700">university-edu-ph.portal-login.co</tspan><tspan fill="#64748b" font-weight="normal">/sso/login</tspan></text>
+<text x="782" y="73" font-size="16" fill="#64748b" font-weight="normal" text-anchor="middle" >⋮</text>
+<line x1="10" y1="88" x2="810" y2="88" stroke="#cbd5e1" stroke-width="1" />
+<rect x="11" y="89" width="798" height="420" rx="0" fill="#eef3fc" />
+<rect x="220" y="122" width="380" height="340" rx="12" fill="#ffffff" stroke="#d6deea" stroke-width="1" />
+<circle cx="410" cy="164" r="24" fill="#0b2a6b"/>
+<text x="410" y="172" font-size="22" fill="#fff" font-weight="700" text-anchor="middle" >U</text>
+<text x="410" y="210" font-size="19" fill="#0b2a6b" font-weight="700" text-anchor="middle" >University Student Portal</text>
+<text x="410" y="232" font-size="13" fill="#64748b" font-weight="normal" text-anchor="middle" >Sign in with your school account</text>
+<text x="250" y="264" font-size="12.5" fill="#334155" font-weight="600" text-anchor="start" >Student number or email</text>
+<rect x="250" y="272" width="320" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+<text x="262" y="295" font-size="13.5" fill="#94a3b8" font-weight="normal" text-anchor="start" >2026-00123 or name@university.edu.ph</text>
+<text x="250" y="328" font-size="12.5" fill="#334155" font-weight="600" text-anchor="start" >Password</text>
+<rect x="250" y="336" width="320" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+<text x="262" y="359" font-size="13.5" fill="#94a3b8" font-weight="normal" text-anchor="start" >Enter your password</text>
+<rect x="250" y="388" width="320" height="40" rx="6" fill="#1e5bd8" />
+<text x="410" y="413.04" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" >Sign in</text>
+<text x="410" y="448" font-size="12" fill="#1e5bd8" font-weight="normal" text-anchor="middle" >Forgot password?  ·  Need help? Contact IT</text>
+
+<g opacity="0.92"><rect x="582" y="496" width="232" height="18" rx="9" fill="#f0ad00"/><text x="698" y="509" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="middle" letter-spacing="0.4">SECUREMIND TRAINING SIMULATION</text></g>
+</svg>

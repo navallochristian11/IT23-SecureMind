@@ -27,6 +27,8 @@ class MonitoringController extends Controller
                 'lessonCompletions' => fn ($q) => $q->whereIn('lesson_id', $lessonIds),
                 'quizAttempts' => fn ($q) => $q->whereIn('quiz_id', $quizIds)->latest('id'),
                 'recommendations' => fn ($q) => $q->pending()->whereIn('topic_id', $scopeTopics->pluck('id'))->with('topic'),
+                'inboxAttempts' => fn ($q) => $q->latest('id'),
+                'examAttempts' => fn ($q) => $q->whereNotNull('submitted_at'),
             ])
             ->when($request->department_id, fn ($q, $id) => $q->where('department_id', $id))
             ->when($request->search, fn ($q, $s) => $q->where('name', 'like', "%{$s}%"))
@@ -41,6 +43,9 @@ class MonitoringController extends Controller
                 ? (int) round($learner->lessonCompletions->count() / $lessonIds->count() * 100) : 0;
             $learner->latest_score = $latestPerQuiz->count() ? (int) round($latestPerQuiz->avg('score')) : null;
             $learner->quizzes_taken = $latestPerQuiz->count();
+            $learner->latest_inbox = $learner->inboxAttempts->first();
+            $learner->best_exam = $learner->examAttempts->max('score');
+            $learner->exam_passed = $learner->examAttempts->contains('passed', true);
 
             return $learner;
         });

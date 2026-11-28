@@ -7,6 +7,16 @@
         <p class="text-muted mb-0">Here is your security awareness training at a glance.</p>
     </div>
 
+    {{-- Login protection: show the previous sign-in so users can spot account takeover. --}}
+    @if (! empty($previousLogin['at']))
+        <div class="alert alert-light border small d-flex align-items-center gap-2 py-2">
+            <i class="bi bi-shield-lock text-primary"></i>
+            <span>Your previous sign-in was <strong>{{ \Illuminate\Support\Carbon::parse($previousLogin['at'])->format('M d, Y g:i A') }}</strong>
+                from IP <strong>{{ $previousLogin['ip'] ?? 'unknown' }}</strong>.
+                Not you? <a href="{{ route('profile.edit') }}">Change your password</a> and tell the IT Department.</span>
+        </div>
+    @endif
+
     {{-- Quick stats --}}
     <div class="row g-3 mb-4">
         @foreach ([
@@ -50,6 +60,50 @@
                 </div>
             @endforelse
         </div>
+    </div>
+
+    {{-- Hands-on simulation + final exam --}}
+    <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-body d-flex gap-3">
+                    <div class="topic-icon"><i class="bi bi-inboxes"></i></div>
+                    <div class="flex-grow-1">
+                        <h2 class="h6 fw-bold text-navy mb-1">Phishing Inbox Simulation <span class="badge sim-badge ms-1">SIMULATION</span></h2>
+                        <p class="small text-muted mb-2">{{ $inbox['emails'] }} realistic emails. Flag each one as phishing or legitimate.</p>
+                        @if ($inbox['latest'])
+                            <p class="small mb-2">Latest: <span class="badge {{ $inbox['latest']->passed ? 'text-bg-success' : 'text-bg-danger' }}">{{ $inbox['latest']->score }}%</span>
+                                · {{ $inbox['latest']->missed_phishing }} phishing missed</p>
+                        @endif
+                        <a href="{{ route('learn.inbox.show') }}" class="btn btn-outline-primary btn-sm">{{ $inbox['latest'] ? 'Try again' : 'Open the inbox' }} <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @if ($exam)
+            <div class="col-lg-6">
+                <div class="card h-100 {{ $exam['unlocked'] ? 'border-primary' : '' }}">
+                    <div class="card-body d-flex gap-3">
+                        <div class="topic-icon"><i class="bi {{ $exam['unlocked'] ? 'bi-mortarboard' : 'bi-lock' }}"></i></div>
+                        <div class="flex-grow-1">
+                            <h2 class="h6 fw-bold text-navy mb-1">
+                                {{ $exam['exam']->title }}
+                                @if ($exam['passed'])<span class="badge text-bg-success ms-1"><i class="bi bi-award"></i> Passed</span>@endif
+                            </h2>
+                            @if ($exam['unlocked'])
+                                <p class="small text-muted mb-2">Unlocked! {{ $exam['exam']->time_limit_minutes }}-minute timed exam covering every topic.
+                                    @if ($exam['best'] !== null) Best score: <strong>{{ $exam['best'] }}%</strong>. @endif</p>
+                            @else
+                                <p class="small text-muted mb-1">Unlocks after you complete every topic ({{ $exam['completed_topics'] }} of {{ $exam['total_topics'] }} done).</p>
+                                <div class="progress mb-2" style="height: 6px;"><div class="progress-bar" style="width: {{ $exam['total_topics'] ? $exam['completed_topics'] / $exam['total_topics'] * 100 : 0 }}%"></div></div>
+                            @endif
+                            <a href="{{ route('learn.exam.index') }}" class="btn btn-sm {{ $exam['unlocked'] ? 'btn-primary' : 'btn-outline-secondary' }}">View exam <i class="bi bi-arrow-right"></i></a>
+                            <a href="{{ route('learn.certificates.index') }}" class="btn btn-sm btn-outline-success"><i class="bi bi-award"></i> My certificates</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
     </div>
 
     {{-- Topic cards --}}

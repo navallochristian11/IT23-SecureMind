@@ -12,7 +12,7 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
             <h1 class="h3 page-title mb-0">{{ $quiz->title }}</h1>
-            <p class="text-muted mb-0"><i class="bi {{ $quiz->topic->icon }}"></i> {{ $quiz->topic->name }} · passing score {{ $quiz->passing_score }}% · {{ $quiz->questions->count() }} questions</p>
+            <p class="text-muted mb-0"><i class="bi {{ $quiz->topic->icon }}"></i> {{ $quiz->topic->name }} · passing score {{ $quiz->passing_score }}% · {{ $quiz->questions->count() }} questions ({{ $quiz->questions->whereNotNull('image_path')->count() }} with images) · questions are also used in the final exam</p>
         </div>
         <div class="d-flex gap-2">
             <a href="{{ route('manage.quizzes.edit', $quiz) }}" class="btn btn-outline-primary"><i class="bi bi-pencil"></i> Edit quiz</a>
@@ -24,7 +24,12 @@
         <div class="card mb-3">
             <div class="card-body">
                 <div class="d-flex justify-content-between gap-2">
-                    <div class="fw-semibold">{{ $i + 1 }}. {{ $question->question_text }}</div>
+                    <div class="d-flex gap-3">
+                        @if ($question->imageUrl())
+                            <img src="{{ $question->imageUrl() }}" alt="{{ $question->image_alt }}" class="border rounded zoomable flex-shrink-0" style="width: 120px; height: 80px; object-fit: cover;">
+                        @endif
+                        <div class="fw-semibold">{{ $i + 1 }}. {{ $question->question_text }}</div>
+                    </div>
                     <div class="text-nowrap">
                         <a href="{{ route('manage.questions.edit', $question) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
                         <form method="POST" action="{{ route('manage.questions.destroy', $question) }}" class="d-inline" onsubmit="return confirm('Delete this question?');">

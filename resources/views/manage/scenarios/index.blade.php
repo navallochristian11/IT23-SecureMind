@@ -5,7 +5,7 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
             <h1 class="h3 page-title mb-0">Scenarios</h1>
-            <p class="text-muted mb-0">Safe simulated attacks shown inside the portal only (mock emails, messages and situations).</p>
+            <p class="text-muted mb-0">Safe simulated attacks shown inside the portal only (mock emails, messages, phone calls, web pages and situations).</p>
         </div>
         <a href="{{ route('manage.scenarios.create', ['topic_id' => request('topic_id')]) }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New scenario</a>
     </div>
@@ -30,7 +30,7 @@
                         <tr>
                             <td class="fw-semibold"><a href="{{ route('manage.scenarios.show', $scenario) }}">{{ $scenario->title }}</a></td>
                             <td><i class="bi {{ $scenario->topic->icon }} me-1"></i>{{ $scenario->topic->name }}</td>
-                            <td><span class="badge text-bg-light border">{{ $scenario->typeLabel() }}</span></td>
+                            <td><span class="badge text-bg-light border"><i class="bi {{ $scenario->icon() }}"></i> {{ $scenario->typeLabel() }}</span> @if ($scenario->image_path)<i class="bi bi-image text-muted" title="Has an image"></i>@endif</td>
                             <td class="text-center">{{ $scenario->options_count }}</td>
                             <td class="text-center">{{ $scenario->attempts_count }}</td>
                             <td class="text-center">{{ $scenario->attempts_count ? round($scenario->unsafe_count / $scenario->attempts_count * 100).'%' : '-' }}</td>

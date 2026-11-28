@@ -44,8 +44,10 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label" for="password">Password @if ($user->exists)<span class="text-muted small">(leave blank to keep)</span>@endif</label>
-                        <input id="password" type="password" name="password" class="form-control @error('password') is-invalid @enderror" autocomplete="new-password">
+                        <input id="password" type="password" name="password" class="form-control @error('password') is-invalid @enderror" autocomplete="new-password"
+                               data-password-meter data-personal-fields="name,email">
                         @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        @if ($user->exists)<div class="form-text">A new password signs this user out of every device.</div>@endif
                     </div>
                     <div class="col-md-6">
                         <label class="form-label" for="password_confirmation">Confirm password</label>
@@ -54,7 +56,7 @@
                     <div class="col-12">
                         <div class="form-check form-switch">
                             <input class="form-check-input" type="checkbox" role="switch" id="is_active" name="is_active" value="1" @checked(old('is_active', $user->is_active)) @disabled($isSelf)>
-                            <label class="form-check-label" for="is_active">Account active <span class="text-muted small">(deactivated users cannot log in)</span></label>
+                            <label class="form-check-label" for="is_active">Account active <span class="text-muted small">(deactivated users cannot log in and are signed out immediately)</span></label>
                         </div>
                         @if ($isSelf)<input type="hidden" name="is_active" value="1">@endif
                     </div>

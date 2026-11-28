@@ -108,7 +108,7 @@ class SecureMindTest extends TestCase
         $lesson = $topic->regularLessons()->first();
         $this->actingAs($learner)->post(route('learn.lessons.complete', $lesson))->assertSessionHas('success');
 
-        $this->assertSame(33, $learner->topicProgress($topic));
+        $this->assertSame(25, $learner->topicProgress($topic)); // 1 of 4 lessons
     }
 
     public function test_quiz_is_scored_and_can_be_retaken(): void
@@ -116,7 +116,7 @@ class SecureMindTest extends TestCase
         $learner = $this->learner();
         $quiz = Topic::where('slug', 'phishing')->first()->quiz;
 
-        $this->actingAs($learner)->post(route('learn.quizzes.submit', $quiz), ['answers' => $this->answers($quiz, wrong: 2)]);
+        $this->actingAs($learner)->post(route('learn.quizzes.submit', $quiz), ['answers' => $this->answers($quiz, wrong: 4)]); // 6 of 10 correct
         $first = QuizAttempt::where('user_id', $learner->id)->latest('id')->first();
         $this->assertSame(60, $first->score);
         $this->assertFalse($first->passed);
@@ -164,8 +164,8 @@ class SecureMindTest extends TestCase
         $topic = Topic::where('slug', 'phishing')->first();
 
         // 1. Score 60% -> recommendation created (only once).
-        $this->actingAs($learner)->post(route('learn.quizzes.submit', $topic->quiz), ['answers' => $this->answers($topic->quiz, wrong: 2)]);
-        $this->actingAs($learner)->post(route('learn.quizzes.submit', $topic->quiz), ['answers' => $this->answers($topic->quiz, wrong: 3)]);
+        $this->actingAs($learner)->post(route('learn.quizzes.submit', $topic->quiz), ['answers' => $this->answers($topic->quiz, wrong: 4)]);
+        $this->actingAs($learner)->post(route('learn.quizzes.submit', $topic->quiz), ['answers' => $this->answers($topic->quiz, wrong: 5)]);
         $this->assertSame(1, $learner->recommendations()->pending()->count());
         $this->assertStringContainsString('Scored 60%', $learner->recommendations()->first()->reason);
 
@@ -245,7 +245,7 @@ class SecureMindTest extends TestCase
             'choices' => [['text' => 'The site is safe'], ['text' => 'Only encryption'], ['text' => 'Nothing'], ['text' => 'It is a bank']],
             'correct' => 1,
         ])->assertRedirect(route('manage.quizzes.show', $topic->quiz));
-        $this->assertSame(6, $topic->quiz->questions()->count());
+        $this->assertSame(11, $topic->quiz->questions()->count());
 
         $this->actingAs($trainer)->post(route('manage.scenarios.store'), [
             'topic_id' => $topic->id, 'title' => 'Fake Scholarship', 'scenario_type' => 'email', 'setup_content' => '<p>You won!</p>',

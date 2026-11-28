@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" width="820" height="520" role="img" aria-label="Mock full-screen browser pop-up claiming the computer has 5 viruses and telling you to call a support number" font-family="&apos;Segoe UI&apos;, Roboto, Arial, Helvetica, sans-serif">
+<title>Mock full-screen browser pop-up claiming the computer has 5 viruses and telling you to call a support number</title>
+<rect width="820" height="520" fill="#cbd5e1"/>
+<rect x="10" y="10" width="800" height="500" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+<path d="M20 10 H800 a10 10 0 0 1 10 10 V88 H10 V20 a10 10 0 0 1 10 -10 Z" fill="#dfe3ea"/>
+<path d="M24 48 V26 a6 6 0 0 1 6 -6 H260 a6 6 0 0 1 6 6 V48 Z" fill="#ffffff"/>
+<circle cx="40" cy="34" r="6" fill="#1e5bd8"/>
+<text x="52" y="39" font-size="12" fill="#0f172a" font-weight="normal" text-anchor="start" >SYSTEM ALERT!!!</text>
+<text x="248" y="39" font-size="14" fill="#64748b" font-weight="normal" text-anchor="start" >×</text>
+<text x="280" y="40" font-size="18" fill="#475569" font-weight="normal" text-anchor="start" >+</text>
+<line x1="718" y1="32" x2="728" y2="32" stroke="#475569" stroke-width="1.2" />
+<rect x="748" y="27" width="10" height="10" rx="0" fill="none" stroke="#475569" stroke-width="1.2" />
+<line x1="776" y1="27" x2="786" y2="37" stroke="#475569" stroke-width="1.2" />
+<line x1="786" y1="27" x2="776" y2="37" stroke="#475569" stroke-width="1.2" />
+<rect x="11" y="48" width="798" height="40" rx="0" fill="#ffffff" />
+<text x="26" y="74" font-size="16" fill="#64748b" font-weight="normal" text-anchor="start" >←</text>
+<text x="50" y="74" font-size="16" fill="#cbd5e1" font-weight="normal" text-anchor="start" >→</text>
+<text x="74" y="74" font-size="16" fill="#64748b" font-weight="normal" text-anchor="start" >⟳</text>
+<rect x="102" y="55" width="660" height="26" rx="13" fill="#f1f5f9" />
+<text x="116" y="73" font-size="12" fill="#b91c1c" font-weight="600" text-anchor="start" >⚠ Not secure</text>
+<text x="204" y="73" font-size="13.5" font-family="Consolas, &apos;Courier New&apos;, monospace"><tspan fill="#64748b" font-weight="normal">http://</tspan><tspan fill="#0f172a" font-weight="700">pc-security-alert.live</tspan><tspan fill="#64748b" font-weight="normal">/scan/?id=WIN32-error</tspan></text>
+<text x="782" y="73" font-size="16" fill="#64748b" font-weight="normal" text-anchor="middle" >⋮</text>
+<line x1="10" y1="88" x2="810" y2="88" stroke="#cbd5e1" stroke-width="1" />
+<rect x="11" y="89" width="798" height="420" rx="0" fill="#1d4ed8" />
+<text x="410" y="128" font-size="20" fill="#fde047" font-weight="800" text-anchor="middle" >⚠  YOUR COMPUTER HAS BEEN BLOCKED  ⚠</text>
+<rect x="150" y="152" width="520" height="300" rx="6" fill="#ffffff" stroke="#991b1b" stroke-width="3" />
+<rect x="150" y="152" width="520" height="38" rx="6" fill="#b91c1c" />
+<rect x="150" y="178" width="520" height="12" rx="0" fill="#b91c1c" />
+<text x="166" y="177" font-size="15" fill="#ffffff" font-weight="700" text-anchor="start" >System Security Alert</text>
+<text x="654" y="177" font-size="15" fill="#ffffff" font-weight="700" text-anchor="end" >✕</text>
+<text x="410" y="228" font-size="20" fill="#b91c1c" font-weight="800" text-anchor="middle" >Threats detected: 5 viruses</text>
+<text x="410" y="256" font-size="13" fill="#475569" font-weight="normal" text-anchor="middle" >Trojan.Spyware · Ransom.Crypt · Banking.Stealer</text>
+<text x="410" y="288" font-size="14" fill="#1f2937" font-weight="normal" text-anchor="middle" >Your passwords, photos and bank details are being stolen. Do</text>
+<text x="410" y="308" font-size="14" fill="#1f2937" font-weight="normal" text-anchor="middle" >NOT close this page or restart your computer. Call Technical</text>
+<text x="410" y="328" font-size="14" fill="#1f2937" font-weight="normal" text-anchor="middle" >Support now to remove the viruses:</text>
+<rect x="250" y="352" width="320" height="46" rx="6" fill="#16a34a" />
+<text x="410" y="382" font-size="18" fill="#ffffff" font-weight="800" text-anchor="middle" >☎ 1-800-555-0199 (Toll-free)</text>
+<text x="410" y="420" font-size="13" fill="#b91c1c" font-weight="700" text-anchor="middle" >Session expires in 04:59</text>
+
+<g opacity="0.92"><rect x="582" y="496" width="232" height="18" rx="9" fill="#f0ad00"/><text x="698" y="509" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="middle" letter-spacing="0.4">SECUREMIND TRAINING SIMULATION</text></g>
+</svg>

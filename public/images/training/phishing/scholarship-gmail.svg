@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" width="820" height="560" role="img" aria-label="Mock email from a scholarship office using a free gmail address and asking for bank details, ID photos and a processing fee" font-family="&apos;Segoe UI&apos;, Roboto, Arial, Helvetica, sans-serif">
+<title>Mock email from a scholarship office using a free gmail address and asking for bank details, ID photos and a processing fee</title>
+<rect width="820" height="560" fill="#e2e8f0"/>
+<rect x="10" y="10" width="800" height="540" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+<path d="M18 10 H802 a8 8 0 0 1 8 8 V42 H10 V18 a8 8 0 0 1 8 -8 Z" fill="#f1f5f9"/>
+<line x1="10" y1="42" x2="810" y2="42" stroke="#cbd5e1" stroke-width="1" />
+<text x="24" y="31" font-size="13" fill="#334155" font-weight="600" text-anchor="start" >CONGRATULATIONS! Your educational grant is approved - Mail</text>
+<line x1="720" y1="27" x2="732" y2="27" stroke="#475569" stroke-width="1.3" />
+<rect x="752" y="21" width="11" height="11" rx="0" fill="none" stroke="#475569" stroke-width="1.3" />
+<line x1="784" y1="21" x2="795" y2="32" stroke="#475569" stroke-width="1.3" />
+<line x1="795" y1="21" x2="784" y2="32" stroke="#475569" stroke-width="1.3" />
+<circle cx="52" cy="82" r="20" fill="#16a34a"/>
+<text x="52" y="89.2" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle" >SO</text>
+<text x="84" y="76" font-size="14"><tspan fill="#0f172a" font-weight="700">Scholarship Office </tspan><tspan fill="#64748b" font-weight="normal">&lt;scholarship.office.univ@gmail.com&gt;</tspan></text>
+<text x="84" y="96" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="start" >To: you@university.edu.ph   ·   Reply-To: grants.release2026@gmail.com</text>
+<text x="790" y="76" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="end" >Yesterday, 11:48 PM</text>
+<text x="30" y="138" font-size="18.5" fill="#0f172a" font-weight="700" text-anchor="start" >CONGRATULATIONS! Your P15,000 educational grant is APPROVED</text>
+<line x1="30" y1="152" x2="790" y2="152" stroke="#e2e8f0" stroke-width="1" />
+<text x="30" y="180" font-size="14.5" fill="#1f2937" font-weight="normal" text-anchor="start" >Dear Scholar,</text>
+<text x="30" y="209" font-size="14.5" fill="#1f2937" font-weight="normal" text-anchor="start" >You have been selected for the 2026 Educational Assistance Grant worth P15,000. To release the</text>
+<text x="30" y="230" font-size="14.5" fill="#1f2937" font-weight="normal" text-anchor="start" >funds to you this week, reply to this email with the following:</text>
+<text x="48" y="259" font-size="14.5" fill="#1f2937" font-weight="normal" text-anchor="start" >1. Full name, birthday and student number</text>
+<text x="48" y="282" font-size="14.5" fill="#1f2937" font-weight="normal" text-anchor="start" >2. Bank account number or e-wallet number</text>
+<text x="48" y="305" font-size="14.5" fill="#1f2937" font-weight="normal" text-anchor="start" >3. A photo of your school ID and one government ID</text>
+<text x="48" y="328" font-size="14.5" fill="#1f2937" font-weight="normal" text-anchor="start" >4. A one-time PROCESSING FEE of P500 sent to the e-wallet below</text>
+<text x="30" y="359" font-size="14.5" fill="#b91c1c" font-weight="600" text-anchor="start" >Unclaimed grants will be given to other students after 48 HOURS. Do not tell other students yet,</text>
+<text x="30" y="380" font-size="14.5" fill="#b91c1c" font-weight="600" text-anchor="start" >slots are limited.</text>
+<text x="30" y="417" font-size="14" fill="#475569" font-weight="normal" text-anchor="start" >Office of Scholarships and Grants</text>
+
+<g opacity="0.92"><rect x="582" y="536" width="232" height="18" rx="9" fill="#f0ad00"/><text x="698" y="549" font-size="10.5" font-weight="700" fill="#1f2937" text-anchor="middle" letter-spacing="0.4">SECUREMIND TRAINING SIMULATION</text></g>
+</svg>

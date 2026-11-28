@@ -59,71 +59,27 @@
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+    // The strength logic is shared with the live meter on real password forms (resources/js/password-strength.js).
+    const { evaluatePassword, crackTime } = window.SecureMind;
+    const personalWords = {{ Js::from(preg_split('/[^a-z]+/', strtolower(auth()->user()->name), -1, PREG_SPLIT_NO_EMPTY)) }};
     const input = document.getElementById('pw-practice');
     const bar = document.getElementById('pw-bar');
     const label = document.getElementById('pw-label');
     const crack = document.getElementById('pw-crack');
 
-    // A short list of very common passwords / patterns.
-    const common = ['password', '123456', '12345678', 'qwerty', 'iloveyou', 'admin', 'welcome', 'letmein', 'abc123', 'monkey', 'dragon', '111111', 'sunshine', 'princess', 'football'];
-
-    function evaluate(pw) {
-        const lower = pw.toLowerCase();
-        const checks = {
-            length12: pw.length >= 12,
-            lower: /[a-z]/.test(pw),
-            upper: /[A-Z]/.test(pw),
-            number: /[0-9]/.test(pw),
-            symbol: /[^A-Za-z0-9]/.test(pw),
-            common: pw.length > 0 && !common.some(c => lower.includes(c)) && !/(.)\1{2,}/.test(pw) && !/(1234|abcd|qwer|asdf)/i.test(pw),
-            personal: pw.length > 0 && !/^[A-Za-z]+(19|20)\d{2}$/.test(pw),
-        };
-
-        // Rough entropy estimate: length x log2(character pool size).
-        let pool = 0;
-        if (checks.lower) pool += 26;
-        if (checks.upper) pool += 26;
-        if (checks.number) pool += 10;
-        if (checks.symbol) pool += 32;
-        let bits = pw.length * Math.log2(pool || 1);
-        if (!checks.common) bits = Math.min(bits, 20);   // common words are guessed first
-        if (!checks.personal) bits = Math.min(bits, 28); // name + year is easy to guess
-
-        return { checks, bits };
-    }
-
-    function crackTime(bits) {
-        const seconds = Math.pow(2, bits) / 1e10; // ~10 billion guesses per second (offline attack)
-        if (seconds < 1) return 'instantly';
-        if (seconds >= 31536000 * 1e9) return 'billions of years';
-        const units = [[31536000 * 1e6, 'million years'], [31536000 * 1000, 'thousand years'], [31536000, 'years'], [86400, 'days'], [3600, 'hours'], [60, 'minutes'], [1, 'seconds']];
-        for (const [size, name] of units) {
-            if (seconds >= size) return Math.round(seconds / size).toLocaleString() + ' ' + name;
-        }
-    }
-
     function render() {
         const pw = input.value;
-        const { checks, bits } = evaluate(pw);
+        const result = evaluatePassword(pw, personalWords);
 
         document.querySelectorAll('#pw-checks li').forEach(li => {
-            const ok = checks[li.dataset.check];
-            li.querySelector('i').className = ok ? 'bi bi-check-circle-fill text-success' : 'bi bi-x-circle text-danger';
-            if (!pw) li.querySelector('i').className = 'bi bi-circle';
+            const ok = result.checks[li.dataset.check];
+            li.querySelector('i').className = !pw ? 'bi bi-circle' : (ok ? 'bi bi-check-circle-fill text-success' : 'bi bi-x-circle text-danger');
         });
 
-        const levels = [
-            [0, 'Very weak', 'bg-danger', 10],
-            [28, 'Weak', 'bg-danger', 30],
-            [40, 'Fair', 'bg-warning', 55],
-            [60, 'Strong', 'bg-info', 80],
-            [80, 'Very strong', 'bg-success', 100],
-        ];
-        const level = levels.filter(l => bits >= l[0]).pop();
-        bar.className = 'progress-bar ' + (pw ? level[2] : '');
-        bar.style.width = pw ? level[3] + '%' : '0%';
-        label.textContent = pw ? level[1] : '-';
-        crack.textContent = pw ? crackTime(bits) : '-';
+        bar.className = 'progress-bar ' + (pw ? result.color : '');
+        bar.style.width = pw ? result.percent + '%' : '0%';
+        label.textContent = pw ? result.label : '-';
+        crack.textContent = pw ? crackTime(result.bits) : '-';
     }
 
     input.addEventListener('input', render);

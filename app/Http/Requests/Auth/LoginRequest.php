@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Models\ActivityLog;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -52,6 +53,7 @@ class LoginRequest extends FormRequest
 
         // Deactivated accounts (set by an administrator) cannot sign in.
         if (! Auth::user()->is_active) {
+            ActivityLog::record('security', 'login.blocked', 'Sign-in blocked: account is deactivated', Auth::user(), 'warning');
             Auth::guard('web')->logout();
 
             throw ValidationException::withMessages([

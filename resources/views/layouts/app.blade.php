@@ -30,6 +30,9 @@
                     <li class="px-3 py-2 small text-muted">
                         {{ auth()->user()->email }}<br>
                         {{ auth()->user()->department?->name ?? 'No department' }}
+                        @if (! empty(session('previous_login.at')))
+                            <br><i class="bi bi-clock-history"></i> Previous sign-in: {{ \Illuminate\Support\Carbon::parse(session('previous_login.at'))->format('M d, g:i A') }}
+                        @endif
                     </li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="bi bi-person-gear me-2"></i>Profile</a></li>

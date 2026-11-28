@@ -48,6 +48,8 @@
                         <th>Department</th>
                         <th style="min-width: 160px;">Lesson completion</th>
                         <th class="text-center">{{ $selectedTopic ? 'Latest quiz score' : 'Avg. latest quiz score' }}</th>
+                        <th class="text-center">Phishing inbox</th>
+                        <th class="text-center">Final exam</th>
                         <th>Pending recommendations</th>
                     </tr>
                 </thead>
@@ -68,6 +70,21 @@
                                     <span class="text-muted small">not taken</span>
                                 @endif
                             </td>
+                            <td class="text-center">
+                                @if ($learner->latest_inbox)
+                                    <span class="badge {{ $learner->latest_inbox->passed ? 'text-bg-success' : 'text-bg-danger' }}">{{ $learner->latest_inbox->score }}%</span>
+                                    @if ($learner->latest_inbox->missed_phishing)<div class="small text-danger">{{ $learner->latest_inbox->missed_phishing }} missed</div>@endif
+                                @else
+                                    <span class="text-muted small">not taken</span>
+                                @endif
+                            </td>
+                            <td class="text-center">
+                                @if ($learner->best_exam !== null)
+                                    <span class="badge {{ $learner->exam_passed ? 'text-bg-success' : 'text-bg-danger' }}">{{ $learner->best_exam }}%</span>
+                                @else
+                                    <span class="text-muted small">-</span>
+                                @endif
+                            </td>
                             <td>
                                 @forelse ($learner->recommendations as $recommendation)
                                     <span class="badge text-bg-warning" title="{{ $recommendation->reason }}">{{ $recommendation->topic->name }}</span>
@@ -77,7 +94,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="5"><div class="empty-state"><i class="bi bi-people"></i>No learners match the filters.</div></td></tr>
+                        <tr><td colspan="7"><div class="empty-state"><i class="bi bi-people"></i>No learners match the filters.</div></td></tr>
                     @endforelse
                 </tbody>
             </table>

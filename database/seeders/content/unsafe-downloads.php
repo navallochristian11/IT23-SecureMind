@@ -65,6 +65,28 @@ HTML,
 <div class="tip"><strong>If you think you opened malware:</strong> disconnect from Wi-Fi, do not enter any passwords, and report to the IT Department immediately.</div>
 HTML,
         ],
+        [
+            'title' => 'Scareware, Fake Installers and Browser Extensions',
+            'content' => <<<'HTML'
+<h3>Scareware and "tech support" pop-ups</h3>
+<p>Some websites show a full-screen alert like <em>"Your computer is infected with 5 viruses! Call support now"</em>. A web page <strong>cannot scan your computer</strong>. These scams want you to call a number, pay for fake cleaning, or install a "remote support" tool that gives them control.</p>
+<div class="tip"><strong>What to do:</strong> do not call or click. Close the tab or the whole browser (press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> to open Task Manager if it will not close), then run a scan with your real antivirus and tell IT.</div>
+<h3>Download sites full of fake buttons</h3>
+<ul>
+  <li>Big green <strong>"DOWNLOAD NOW"</strong> buttons are often <strong>ads</strong> that install other programs.</li>
+  <li>"Download managers", "optimizers", <strong>cracks, keygens and activators</strong> are a favorite hiding place for trojans and info-stealers.</li>
+  <li><strong>Any page that tells you to turn off your antivirus is a red flag.</strong></li>
+</ul>
+<p>Get software only from the developer's official website or an official app store. The school also provides licensed software through the IT Department.</p>
+<h3>Browser extensions and mobile apps</h3>
+<p>An extension that can <em>"read and change all your data on all websites"</em> can see your passwords, messages and grades. Before adding one, check:</p>
+<ul>
+  <li>Do I really need it? Who publishes it, and how many users does it have?</li>
+  <li>Are the permissions reasonable for what it does? (A PDF converter does not need your browsing history.)</li>
+  <li>On phones, never install <code>.apk</code> files sent through chat or links. Use the official app store only.</li>
+</ul>
+HTML,
+        ],
     ],
 
     'followup' => [
@@ -115,6 +137,67 @@ HTML,
                 'correct' => 2,
                 'explanation' => 'Ransomware locks (encrypts) files and demands a ransom. Backups are the best protection.',
             ],
+            // ---- Image-based questions (mock screenshots in public/images/training/unsafe-downloads) ----
+            [
+                'question' => 'Which file in this Downloads folder should you NOT open?',
+                'image' => 'images/training/unsafe-downloads/file-explorer.svg',
+                'image_alt' => 'File Explorer showing Enrollment_Form_2026.pdf, Lecture3_Networking.pptx, Grades_IT23_Final.pdf.exe (Application), Class_Picture_2026.jpg and Scholarship_List.xlsx',
+                'choices' => ['Enrollment_Form_2026.pdf', 'Lecture3_Networking.pptx', 'Grades_IT23_Final.pdf.exe', 'Class_Picture_2026.jpg'],
+                'correct' => 2,
+                'explanation' => 'Its Type column says "Application": it is a program disguised with a fake ".pdf" in its name. Turn on "File name extensions" in File Explorer so double extensions are always visible.',
+            ],
+            [
+                'question' => 'You opened an emailed invoice you were not expecting and see this. What should you do?',
+                'image' => 'images/training/unsafe-downloads/enable-macros.svg',
+                'image_alt' => 'Word document Invoice_November_2026.docm with a yellow bar: Security Warning, macros have been disabled, Enable Content',
+                'choices' => [
+                    'Click "Enable Content" to read the invoice',
+                    'Click "Enable Editing" only',
+                    'Close the file without enabling anything, delete it, and report the email to IT',
+                    'Forward it to a co-worker to see if it opens on their computer',
+                ],
+                'correct' => 2,
+                'explanation' => '"Enable Content" lets the hidden macros run, which is how many ransomware infections start. A "protected document" that asks you to enable content is a trick, and .docm files contain macros.',
+            ],
+            [
+                'question' => 'You need LibreOffice for class. On this page, what is the safest choice?',
+                'image' => 'images/training/unsafe-downloads/fake-download-buttons.svg',
+                'image_alt' => 'Download site free-software-hub.net with big ad buttons, a keygen link and a note telling you to turn off your antivirus',
+                'choices' => [
+                    'The big green "DOWNLOAD NOW" button',
+                    'The orange "START FAST DOWNLOAD" button',
+                    'The KEYGEN mirror link',
+                    'None of them: close the site and download from the official LibreOffice website',
+                ],
+                'correct' => 3,
+                'explanation' => 'The big buttons are ads, the address contains "crack", it offers a keygen and tells you to turn off your antivirus. Free software should always come from the developer\'s official site or an official app store.',
+            ],
+            [
+                'question' => 'This page appears while you are browsing and seems stuck in full screen. What should you do?',
+                'image' => 'images/training/unsafe-downloads/tech-support-scam.svg',
+                'image_alt' => 'Full-screen browser pop-up saying your computer is blocked, 5 viruses were detected, and you must call a toll-free support number',
+                'choices' => [
+                    'Call the number so they can remove the viruses',
+                    'Buy the cleaning software it offers',
+                    'Do not call; close the tab or browser (use Task Manager if needed), run a scan with your real antivirus, and tell IT',
+                    'Restart the computer and type your password when the page asks',
+                ],
+                'correct' => 2,
+                'explanation' => 'Real security software never shows a phone number in a web page, and a web page cannot scan your computer. "Tech support" scammers ask for remote access or payment.',
+            ],
+            [
+                'question' => 'A free PDF converter extension asks for these permissions. What is the main risk?',
+                'image' => 'images/training/unsafe-downloads/extension-permissions.svg',
+                'image_alt' => 'Browser dialog to add PDF Converter Pro Free, which can read and change all your data on all websites, your history, downloads and clipboard',
+                'choices' => [
+                    'It will make your browser a little slower',
+                    'It could read and change everything you see and type on every website, including passwords',
+                    'It will only convert PDF files',
+                    'There is no risk because it is offered in a web store',
+                ],
+                'correct' => 1,
+                'explanation' => '"Read and change all your data on all websites" means full access to your sessions and forms. Install only well-known extensions you really need, from the official store, and check who publishes them.',
+            ],
         ],
     ],
 
@@ -160,6 +243,51 @@ HTML,
                 ['Download it and scan it with antivirus, then open it if nothing is found', false, 'Unsafe. New malware is often not detected yet. A file with a fake .pdf.exe extension should never be opened at all.'],
                 ['Check the tracking number on the courier\'s official app or website instead', true, 'Safe! You verified using an official source you trust, without touching the attachment.'],
                 ['Report it as phishing to the IT Department and delete it', true, 'Safe. Reporting helps IT block the sender for everyone in the institution.'],
+            ],
+        ],
+        [
+            'title' => 'Free Office "Activator"',
+            'type' => 'webpage',
+            'content' => <<<'HTML'
+<div class="browser-tabs"><div class="browser-tab"><i class="bi bi-box-seam"></i> Office 2026 Activator 100% Working</div></div>
+<div class="browser-bar">
+  <i class="bi bi-arrow-left"></i> <i class="bi bi-arrow-clockwise"></i>
+  <div class="browser-url"><span class="url-warn"><i class="bi bi-exclamation-triangle-fill"></i> Not secure</span>http://<span class="url-host">free-keys-hub.xyz</span>/office-2026-activator-crack</div>
+</div>
+<div class="browser-page">
+  <p class="small text-muted mb-2">Your laptop says "Product unlicensed" and your thesis is due tomorrow. A classmate sends you this site.</p>
+  <h5 class="fw-bold mb-1">Office 2026 Permanent Activator (100% Working)</h5>
+  <p class="small text-success mb-3">Downloaded 1,204,331 times · Updated today</p>
+  <ol class="small">
+    <li><strong>Turn off Windows Security / antivirus</strong> (it blocks the activator by mistake)</li>
+    <li>Download <span class="sim-attachment"><i class="bi bi-file-zip"></i> Office_Activator_2026.zip</span> (password: 1234)</li>
+    <li>Right-click <code>activator.exe</code> and choose <strong>Run as administrator</strong></li>
+  </ol>
+  <span class="fake-button"><i class="bi bi-download"></i> DOWNLOAD ACTIVATOR</span>
+</div>
+HTML,
+            'options' => [
+                ['Follow the steps: the thesis is more important right now', false, 'Unsafe. Turning off antivirus and running an unknown program as administrator gives it full control. Activators often contain info-stealers that take saved passwords and files, including your thesis.'],
+                ['Download it but keep the antivirus on and scan the file first', false, 'Unsafe. The ZIP is password-protected precisely so scanners cannot look inside, and new malware is often not detected yet.'],
+                ['Use the school-licensed Microsoft 365 account or a free legal suite like LibreOffice from its official site', true, 'Safe! Legal software receives security updates, and the school already provides a licensed option. Ask the IT Department if you are unsure how to activate it.'],
+                ['Borrow an already-activated copy from a classmate\'s USB drive', false, 'Unsafe. Pirated copies from USB drives carry the same risks (trojans, no updates) and can spread malware between computers.'],
+            ],
+        ],
+        [
+            'title' => '"Is This You in the Video?"',
+            'type' => 'message',
+            'content' => <<<'HTML'
+<div class="chat-header"><i class="bi bi-people-fill"></i> IT23 Block B group chat</div>
+<div class="chat-bubble"><small>Carlo Ramos · 9:12 PM</small>Hala!! Is this you in this video?? Everyone is sharing it already</div>
+<div class="chat-bubble"><small>Carlo Ramos · 9:12 PM</small><span class="sim-link" data-href="http://vid-share.click/watch?v=Kp2x9">vid-share.click/watch?v=Kp2x9</span></div>
+<div class="chat-bubble"><small>Carlo Ramos · 9:13 PM</small>Install the VideoPlayer app first or it will not play: <span class="sim-attachment"><i class="bi bi-android2"></i> VideoPlayer_HD.apk</span></div>
+<div class="chat-bubble me"><small>You · 9:14 PM</small>Wait what video?</div>
+HTML,
+            'options' => [
+                ['Install VideoPlayer_HD.apk so I can see the video', false, 'Unsafe. APK files sent through chat are a common way to install banking trojans and spyware on Android phones. Real videos never need a special app from a link.'],
+                ['Open the link but do not install anything', false, 'Unsafe. The page may still try to phish your social media login ("log in to view") or push more downloads. Curiosity and embarrassment are the bait.'],
+                ['Do not open it; message or call Carlo through another channel to ask whether his account was hacked', true, 'Safe! Hacked accounts are used to send this exact message to all their contacts. Checking through another channel confirms the truth without touching the link.'],
+                ['Warn the group chat not to open it and report the message', true, 'Safe. Warning others quickly stops the scam from spreading through the class.'],
             ],
         ],
     ],
