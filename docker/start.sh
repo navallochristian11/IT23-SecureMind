@@ -6,6 +6,17 @@ cd /var/www/html
 # Render tells the app which port to listen on.
 export PORT="${PORT:-10000}"
 
+# Built-in database (DB_CONNECTION=sqlite or not set): a database file inside the container.
+# Render's free disk is temporary, so it starts empty on every deploy/wake-up and is re-seeded below.
+if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
+    export DB_CONNECTION=sqlite
+    case "${DB_DATABASE:-}" in
+        /*) ;;                                                    # an absolute file path was given: use it
+        *) export DB_DATABASE=/var/www/html/database/database.sqlite ;;
+    esac
+    touch "$DB_DATABASE"
+fi
+
 # Cache config, routes and views (config reads the Environment Variables set in Render).
 php artisan config:cache
 php artisan route:cache
@@ -28,5 +39,8 @@ fi
 
 # Files created by the commands above must stay writable by Apache.
 chown -R www-data:www-data storage bootstrap/cache
+if [ "$DB_CONNECTION" = "sqlite" ]; then
+    chown www-data:www-data "$DB_DATABASE" "$(dirname "$DB_DATABASE")"
+fi
 
 exec apache2-foreground
